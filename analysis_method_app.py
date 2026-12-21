@@ -1577,10 +1577,43 @@ CATEGORY_ORDER = [
 ]
 
 # 向导选项定义（顺序即提问顺序）
+# ------------------------------------------------------------
+# 两层问卷架构
+# 第 1 层（决定方法）：结局类型 / 分析目的 / 组间结构 / 协变量数
+# 第 2 层（修正解释）：研究设计 / 抽样方式
+# 说明：底层分派仍使用旧键（outcome/purpose/independent_count/repeated_measures/
+#       study_design/sampling）。本表定义 UI 展示顺序与选项；_ui_to_legacy()
+#       负责把新问法的选项转成旧键取值，从而复用已验证的方案生成逻辑。
+# ------------------------------------------------------------
+WIZARD_LAYERS = {
+    "method": ["outcome", "purpose", "group_structure", "covariates"],
+    "context": ["study_design", "sampling"],
+}
+
+# UI 层的 6 个问题及其选项（group_structure / covariates 为新增合成维度）
+WIZARD_OPTIONS_UI = {
+    "outcome": ["定量", "二分类", "无序多分类", "有序多分类", "计数", "生存时间"],
+    "purpose": ["描述现状", "比较差异", "分析关联", "预测建模", "诊断评价"],
+    "group_structure": ["单组", "配对设计", "独立两组", "独立多组", "重复测量"],
+    "covariates": ["单因素", "多因素调整"],
+    "study_design": ["横断面研究（现况调查）", "病例对照研究", "队列研究", "临床试验", "社区干预试验"],
+    "sampling": ["简单随机抽样", "分层抽样", "整群随机", "多阶段抽样/复杂抽样"],
+}
+
+# UI 选项文案 -> 旧 purpose 值（比较差异需结合 group_structure，见映射函数）
+_PURPOSE_UI_TO_LEGACY = {
+    "描述现状": "描述现状",
+    "分析关联": "分析关联",
+    "预测建模": "预测建模",
+    "诊断评价": "诊断评价",
+    # 生存分析由 outcome=生存时间 自动触发，不再作为独立目的选项
+}
+
+# 兼容旧代码：WIZARD_OPTIONS 仍指向旧键集合（方法库筛选、会话迁移等使用）
 WIZARD_OPTIONS = {
     "study_design": [
         "横断面研究（现况调查）", "病例对照研究", "队列研究",
-        "临床试验（包括诊断/筛查评价）", "社区干预试验",
+        "临床试验", "社区干预试验",
     ],
     "purpose": [
         "描述现状", "比较差异-单组", "比较差异-配对两组", "比较差异-独立两组或多组",
@@ -1594,6 +1627,65 @@ WIZARD_OPTIONS = {
 
 # 向导问题中「其他/暂不确定」的选项文案
 UNCERTAIN = "暂不确定 / 通用"
+
+
+def _ui_to_legacy(ui):
+    """把新两层问卷的 6 个选项映射为底层方案生成使用的旧 6 键。
+
+    ui 键：outcome / purpose / group_structure / covariates / study_design / sampling
+    旧键：outcome / purpose / independent_count / repeated_measures / study_design / sampling
+    """
+    a = dict(ui)
+
+    # 结局类型、研究设计、抽样方式直接透传
+    legacy = {
+        "outcome": ui.get("outcome", UNCERTAIN),
+        "study_design": ui.get("study_design", UNCERTAIN),
+        "sampling": ui.get("sampling", UNCERTAIN),
+    }
+
+    # 协变量数 -> 自变量个数
+    cov = ui.get("covariates", UNCERTAIN)
+    legacy["independent_count"] = "2个及以上" if cov == "多因素调整" else "1个"
+
+    p_ui = ui.get("purpose", UNCERTAIN)
+    structure = ui.get("group_structure", UNCERTAIN)
+    outcome = legacy["outcome"]
+
+    # 比较差异：由 group_structure 决定具体子类型与是否重复测量
+    if p_ui == "比较差异":
+        if structure == "单组":
+            legacy["purpose"] = "比较差异-单组"
+            legacy["repeated_measures"] = "否"
+        elif structure == "配对设计":
+            legacy["purpose"] = "比较差异-配对两组"
+            legacy["repeated_measures"] = "否"
+        elif structure == "独立多组":
+            legacy["purpose"] = "比较差异-独立两组或多组"
+            legacy["repeated_measures"] = "否"
+            legacy["_two_groups"] = False
+        elif structure == "重复测量":
+            legacy["purpose"] = "比较差异-独立两组或多组"
+            legacy["repeated_measures"] = "是"
+        else:  # 独立两组 或 未选结构 -> 默认独立两组
+            legacy["purpose"] = "比较差异-独立两组或多组"
+            legacy["repeated_measures"] = "否"
+            legacy["_two_groups"] = True
+    else:
+        legacy["purpose"] = _PURPOSE_UI_TO_LEGACY.get(p_ui, UNCERTAIN)
+        # 重复测量可作为非比较目的的附加结构（关联/预测/描述）
+        legacy["repeated_measures"] = "是" if structure == "重复测量" else "否"
+
+    # 生存分析：结局为生存时间且目的为比较/关联时，显式触发生存方案
+    if outcome == "生存时间":
+        if p_ui in {"描述现状", "诊断评价"}:
+            legacy["purpose"] = _PURPOSE_UI_TO_LEGACY.get(p_ui, "描述现状")
+        elif p_ui == "预测建模":
+            legacy["purpose"] = "预测建模"
+        else:
+            legacy["purpose"] = "生存分析"
+
+    return legacy
 
 # 各维度权重（总分越高匹配度越好）
 SCORE_WEIGHTS = {
@@ -1699,7 +1791,7 @@ DESIGN_ANALYSIS_CONTEXT = {
 # ============================
 st.set_page_config(
     page_title="公共卫生数据统计分析方法选择辅助工具 V1.0",
-    page_icon="🧭",
+    page_icon="📊",
     layout="wide",
 )
 
@@ -1773,21 +1865,17 @@ DEFAULTS = {
     "selected_id": METHODS[0]["id"],
     "wiz_step": 1,
     "wiz_done": False,
-    "wiz_answers": {k: UNCERTAIN for k in WIZARD_OPTIONS},
+    "wiz_answers": {k: UNCERTAIN for k in WIZARD_OPTIONS_UI},
 }
 
 for _k, _v in DEFAULTS.items():
     if _k not in st.session_state:
         st.session_state[_k] = _v
 
-# 若旧版会话仍保留上一版向导键，自动迁移到新六问
-if set(st.session_state.get("wiz_answers", {})) != set(WIZARD_OPTIONS):
-    st.session_state.wiz_answers = {k: UNCERTAIN for k in WIZARD_OPTIONS}
+# 若旧版会话仍保留上一版向导键，自动迁移到新两层六问
+if set(st.session_state.get("wiz_answers", {})) != set(WIZARD_OPTIONS_UI):
+    st.session_state.wiz_answers = {k: UNCERTAIN for k in WIZARD_OPTIONS_UI}
     st.session_state.wiz_step = 1
-    st.session_state.wiz_done = False
-elif st.session_state.wiz_answers.get("purpose") == "比较差异":
-    st.session_state.wiz_answers["purpose"] = UNCERTAIN
-    st.session_state.wiz_step = 2
     st.session_state.wiz_done = False
 
 # 若通过首页按钮 / URL 参数跳转；旧方法解析链接统一进入智能方法选择
@@ -1799,7 +1887,7 @@ if st.query_params.get("goto") in {"wizard", "library", "analysis", "compare"}:
 
 # 横向选择卡片通过 URL 参数回传选择结果
 if st.session_state.page == "wizard":
-    for _dim, _options in WIZARD_OPTIONS.items():
+    for _dim, _options in WIZARD_OPTIONS_UI.items():
         _selected = st.query_params.get(f"sel_{_dim}")
         if _selected in _options:
             st.session_state.wiz_answers[_dim] = _selected
@@ -1817,20 +1905,22 @@ if st.session_state.get("_baidu_pending_event"):
 
 DIM_LABEL = {
     "study_design": "研究设计类型",
-    "purpose": "研究目的",
+    "purpose": "分析目的",
     "sampling": "抽样方式",
     "outcome": "结局变量类型",
     "independent_count": "自变量个数",
     "repeated_measures": "是否重复测量",
+    "group_structure": "组间结构",
+    "covariates": "协变量数",
 }
 
 WIZARD_QUESTIONS = {
-    "study_design": ("这项研究属于哪种设计类型？", "研究设计决定了因果解释强度和可选的分析策略；诊断/筛查评价归入临床试验。"),
-    "purpose": ("这项研究主要想做什么？", "比较差异时请进一步选择单组、配对两组，或独立两组/多组；其余按分析目的选择。"),
-    "sampling": ("研究对象采用什么抽样方式？", "整群或复杂抽样通常需考虑群内相关、抽样权重或设计效应。"),
-    "outcome": ("主要结局变量是什么类型？", "定量资料还需在方法详情中进一步判断正态性；分类、计数与生存时间对应不同模型。"),
-    "independent_count": ("分析中涉及几个自变量？", "仅比较一组与总体、两组或多组差异时，分组变量计为 1 个自变量；回归模型可同时纳入多个变量。"),
-    "repeated_measures": ("是否为重复测量资料？", "同一研究对象在不同时间或条件下接受多次测量属于重复测量，包括配对前后测量；不同研究对象仅测量一次选“否”。"),
+    "outcome": ("① 主要结局是什么类型？", "结局类型决定方法族：定量、二分类、多分类、计数与生存时间各用不同模型。"),
+    "purpose": ("② 这项研究主要想做什么？", "描述、比较、关联、预测或诊断评价；生存分析由结局选择“生存时间”自动触发。"),
+    "group_structure": ("③ 比较的组间结构是什么？", "单组/配对/独立两组/独立多组/重复测量互斥；非比较目的可忽略此项。"),
+    "covariates": ("④ 是否调整协变量？", "单因素或纳入多个自变量的多因素模型；关联与预测建模常用多因素。"),
+    "study_design": ("⑤ 研究属于哪种设计类型？", "研究设计决定效应量解释（OR/RR/HR）与因果边界，不改变方法选择。"),
+    "sampling": ("⑥ 采用什么抽样方式？", "整群或复杂抽样需考虑群内相关与权重，只影响标准误估计。"),
 }
 
 
@@ -2503,71 +2593,91 @@ def _rename_variables(text, mapping):
     return re.sub(pattern, lambda m: mapping[m.group(1)], text)
 
 
-def _example_preview(example):
-    """根据示例变量名生成前5行模拟观测值；仅供展示数据结构。"""
-    text = (example.get("data", "") + " " + example.get("variables", "")).lower()
-    candidates = [
-        "id", "group", "community", "pair", "time", "treatment", "methodA", "methodB",
-        "sbp", "dbp", "before", "after", "bmi", "age", "sex", "educ", "disease",
-        "health", "effect", "marker", "cases", "exposure", "status", "y", "category",
-        "stratum", "cluster", "psu", "weight", "w", "occupation", "visits",
-    ]
-    columns = [name for name in candidates if name.lower() in text]
-    naming = example.get("_naming_map", {})
-    raw_text = example.get("data", "") + " " + example.get("variables", "")
-    for display in naming.values():
-        if re.search(r"(?<![A-Za-z0-9_])" + re.escape(display) + r"(?![A-Za-z0-9_])", raw_text) and display not in columns:
-            columns.append(display)
-    if "Y" in columns and "y" in columns:
-        columns.remove("y")
-    if not columns:
-        columns = ["id", "outcome"]
-    display_columns = [naming.get(col, col) for col in columns]
-    ordered = sorted(zip(columns, display_columns), key=lambda pair: (0 if pair[1] in {"id", "time", "pair", "event"} else 1 if pair[1].startswith("X") else 2))
-    columns = [pair[0] for pair in ordered[:5]]
-    display_columns = [pair[1] for pair in ordered[:5]]
-    values = {
-        "id": [1, 2, 3, 4, 5], "group": ["A", "A", "B", "B", "A"],
-        "community": ["1", "2", "3", "1", "2"], "pair": [1, 2, 3, 4, 5],
-        "time": [0, 12, 24, 0, 12], "treatment": ["A", "B", "A", "B", "A"],
-        "methodA": [1, 0, 1, 1, 0], "methodB": [1, 1, 0, 1, 0],
-        "sbp": [142, 128, 136, 119, 151], "dbp": [88, 82, 85, 76, 92],
-        "before": [142, 151, 128, 136, 145], "after": [133, 139, 121, 128, 137],
-        "bmi": [24.6, 28.1, 22.9, 26.4, 30.2], "age": [45, 58, 37, 62, 49],
-        "sex": ["女", "男", "男", "女", "女"], "educ": [1, 2, 3, 2, 1],
-        "disease": [1, 0, 1, 1, 0], "health": ["差", "中", "好", "中", "很好"],
-        "effect": ["有效", "无效", "显效", "有效", "显效"],
-        "marker": [12.4, 18.6, 9.8, 22.1, 15.3], "cases": [0, 2, 5, 1, 3],
-        "exposure": [2.0, 1.5, 3.0, 2.5, 1.0], "status": [1, 1, 0, 1, 0],
-        "y": [0, 1, 1, 0, 1], "category": ["A", "B", "C", "A", "B"],
-        "outcome": [120, 132, 118, 141, 126],
-        "Y": [142, 128, 136, 119, 151], "X1": ["A", "A", "B", "B", "A"],
-        "X2": [58, 49, 62, 45, 53], "X3": ["男", "女", "女", "男", "女"],
-        "X4": [1, 0, 1, 0, 1], "event": [1, 1, 0, 1, 0],
-        "stratum": [1, 1, 2, 2, 3], "cluster": [1, 1, 2, 2, 3],
-        "psu": [1, 1, 2, 2, 3], "weight": [1.2, 0.8, 1.5, 1.1, 0.9],
-        "w": [1.2, 0.8, 1.5, 1.1, 0.9],
-        "occupation": ["职员", "工人", "农民", "职员", "其他"], "visits": [0, 2, 1, 5, 3],
+# 预览表的列名严格取自“数据形式 / 变量与设计”正文中实际出现的标准变量名，
+# 这样示例表与正文始终前后呼应，不再依赖固定词表猜测。
+_PREVIEW_TOKENS = ["pair", "id", "time", "group", "event", "stratum", "psu", "cluster", "weight", "Y", "X1", "X2", "X3", "X4"]
+_PREVIEW_TOKEN_RE = re.compile(r"\b(" + "|".join(re.escape(t) for t in _PREVIEW_TOKENS) + r")\b")
+
+
+def _preview_columns_from_text(example):
+    """按正文出现顺序提取变量名，确保预览表列与“数据形式”描述一致。"""
+    raw = f"{example.get('data', '')} {example.get('variables', '')}"
+    seen, cols = set(), []
+    for match in _PREVIEW_TOKEN_RE.finditer(raw):
+        name = match.group(1)
+        if name not in seen:
+            seen.add(name)
+            cols.append(name)
+    return cols
+
+
+def _preview_values(outcome, struct, columns):
+    """按结局类型与数据结构生成一组自洽的示例值，保证行内逻辑与正文一致。"""
+    outcome_values = {
+        "定量": [142, 128, 136, 119, 151],
+        "二分类": [1, 0, 1, 1, 0],
+        "有序多分类": ["好", "中", "好", "差", "中"],
+        "无序多分类": ["A", "B", "C", "A", "B"],
+        "计数": [2, 1, 0, 3, 2],
+        "生存时间": [24, 36, 18, 42, 30],
     }
-    effective_values = dict(values)
-    for original, display in naming.items():
-        if original in values:
-            effective_values[display] = values[original]
-    if example.get("_longitudinal"):
-        # 长格式：前3条属于对象1，后2条属于对象2；组别在对象内固定不变。
-        effective_values.update({
-            "id": [1, 1, 1, 2, 2], "time": [0, 12, 24, 0, 12],
-            "X1": ["A", "A", "A", "B", "B"], "group": ["A", "A", "A", "B", "B"],
-            "Y": [130, 126, 121, 129, 124], "y": [130, 126, 121, 129, 124],
-        })
-        if example.get("_outcome_type") == "二分类":
-            effective_values.update({"Y": [1, 1, 0, 0, 0], "y": [1, 1, 0, 0, 0]})
-        elif example.get("_outcome_type") in {"有序多分类", "无序多分类"}:
-            effective_values.update({"Y": ["好", "好", "中", "中", "差"], "y": ["好", "好", "中", "中", "差"]})
-        elif example.get("_outcome_type") == "计数":
-            effective_values.update({"Y": [2, 1, 0, 3, 2], "y": [2, 1, 0, 3, 2]})
-    rows = [[effective_values.get(col, [""] * 5)[i] for col in columns] for i in range(5)]
-    head = "".join(f"<th>{html.escape(col)}</th>" for col in display_columns)
+    values = {
+        "Y": outcome_values.get(outcome, outcome_values["定量"]),
+        "X1": ["A", "A", "B", "B", "A"],
+        "X2": [58, 49, 62, 45, 53],
+        "X3": ["男", "女", "女", "男", "女"],
+        "X4": [1, 0, 1, 0, 1],
+        "pair": [1, 2, 3, 4, 5],
+        "id": [1, 2, 3, 4, 5],
+        "time": [0, 12, 24, 0, 12],
+        "group": ["A", "A", "B", "B", "A"],
+        "event": [1, 0, 1, 0, 1],
+        "stratum": [1, 1, 2, 2, 3],
+        "psu": [1, 1, 2, 2, 3],
+        "cluster": [1, 1, 2, 2, 3],
+        "weight": [1.2, 0.8, 1.5, 1.1, 0.9],
+    }
+    if struct == "paired":
+        if "pair" in columns:
+            # 配对病例对照：每个配对号连续出现两行，一病例一对照；暴露/协变量逐对配对。
+            values["pair"] = [1, 1, 2, 2, 3]
+            values["id"] = [1, 1, 2, 2, 3]
+            if outcome == "二分类":
+                values["Y"] = [1, 0, 1, 0, 1]
+            values["X1"] = [1, 0, 1, 1, 0]
+            values["X2"] = [2, 1, 3, 2, 1]
+        else:
+            # 配对定量/二分类等：X1 为配对前测或方法一，Y 为配对后测或方法二。
+            if outcome == "定量":
+                values["X1"] = [142, 151, 128, 136, 145]
+                values["Y"] = [133, 139, 121, 128, 137]
+            else:
+                values["X1"] = [1, 1, 0, 1, 0]
+                values["Y"] = [1, 0, 0, 1, 0]
+    elif struct == "repeated":
+        # 同一对象在多个时间点重复测量，组别在对象内保持不变。
+        values["id"] = [1, 1, 1, 2, 2]
+        values["pair"] = [1, 1, 1, 2, 2]
+        values["time"] = [0, 12, 24, 0, 12]
+        values["X1"] = ["A", "A", "A", "B", "B"]
+        values["group"] = ["A", "A", "A", "B", "B"]
+        if outcome == "二分类":
+            values["Y"] = [1, 1, 0, 1, 0]
+        elif outcome == "定量":
+            values["Y"] = [130, 126, 121, 129, 124]
+        elif outcome == "计数":
+            values["Y"] = [2, 1, 0, 3, 2]
+    return values
+
+
+def _example_preview(example):
+    """根据示例正文中出现的变量名生成前5行模拟观测值，保证与数据形式描述前后呼应。"""
+    columns = _preview_columns_from_text(example)
+    if not columns:
+        columns = ["Y", "X1"]
+    values = _preview_values(example.get("_outcome_type", ""), example.get("_preview_struct", "generic"), columns)
+    rows = [[values.get(col, [""] * 5)[i] for col in columns] for i in range(5)]
+    head = "".join(f"<th>{html.escape(col)}</th>" for col in columns)
     body = "".join("<tr>" + "".join(f"<td>{html.escape(str(v))}</td>" for v in row) + "</tr>" for row in rows)
     return f'<div class="plan-preview-label">前5行观测值示例（模拟）</div><div class="plan-preview-scroll"><table class="plan-preview-table"><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
 
@@ -3994,24 +4104,38 @@ def _matched_case_control_plan(answers):
         ("汇总配对病例对照分析结果。", "控制匹配因素后，主要暴露 X1 使发病优势增加约 1.85 倍（OR=2.85，95%CI 1.72～4.72）；结论受回顾性设计限制，不能计算发病率或 RR。"),
     ]
     codes = {
-        "SAS": """/* 1 配对资料核查 */
+        "SAS": """/* 1 配对资料核查：每个 pair 应含病例(Y=1)与对照(Y=0)各一行 */
 proc freq data=df; tables pair*Y / nocol nopercent; run;
-/* 2 单因素 McNemar */
-proc freq data=df; tables exposure*case / agree; run;
-/* 3 多因素条件 Logistic，以 pair 分层 */
+/* 2 长转宽：每个对子一行，取出病例与对照的暴露 X1 */
+proc sort data=df; by pair Y; run;
+proc transpose data=df out=wide; by pair; var X1; id Y; run;
+/* 3 单因素 McNemar 与 Kappa：病例暴露 × 对照暴露 */
+proc freq data=wide; tables _1*_0 / agree; run;
+/* 4 多因素条件 Logistic，以 pair 分层 */
 proc logistic data=df descending; strata pair; model Y(event='1')=X1 X2 / clodds=wald; run;""",
-        "R": """# 1 配对核查与 2 McNemar
-library(survival)
+        "R": """library(survival); library(irr)
+# 1 配对核查：每个 pair 应含病例(Y=1)与对照(Y=0)各一行
 print(table(df$pair, df$Y))
-mcnemar.test(matrix(c(a,b,c,d), nrow=2))
-# 3 条件 Logistic：以 pair 分层
+# 2 长转宽：每个对子一行，取出病例与对照的暴露 X1
+w <- reshape(df, idvar="pair", timevar="Y", direction="wide")
+# 3 单因素 McNemar 与 Kappa
+mcnemar.test(w[, c("X1.1", "X1.0")])
+kappa2(w[, c("X1.1", "X1.0")])
+# 4 多因素条件 Logistic，以 pair 分层
 fit <- clogit(Y ~ X1 + X2 + strata(pair), data=df)
 summary(fit); exp(cbind(OR=coef(fit), confint(fit)))""",
-        "Python": """# 1 配对核查与 2 McNemar
-import pandas as pd
+        "Python": """import pandas as pd
 from statsmodels.stats.contingency_tables import mcnemar
+from statsmodels.stats.inter_rater import cohens_kappa
+# 1 配对核查：每个 pair 应含病例(Y=1)与对照(Y=0)各一行
 print(pd.crosstab(df['pair'], df['Y']))
-# 3 条件 Logistic：以 pair 分组
+# 2 长转宽：每个对子一行，取出病例与对照的暴露 X1
+w = df.pivot(index='pair', columns='Y', values='X1')
+# 3 单因素 McNemar 与 Kappa
+tab = pd.crosstab(w[1], w[0])
+print(mcnemar(tab, exact=True))
+print('Kappa =', cohens_kappa(tab.to_numpy()).kappa)
+# 4 多因素条件 Logistic，以 pair 分组
 from statsmodels.discrete.conditional_models import ConditionalLogit
 fit = ConditionalLogit(endog=df['Y'].astype(int), exog=df[['X1','X2']].astype(float),
                        groups=df['pair']).fit()
@@ -4113,6 +4237,18 @@ def _scenario_label(answers):
     return "　|　".join(parts)
 
 
+def _preview_struct_of(plan, answers):
+    """由方案标题与选择判断数据结构类型，供预览表生成自洽的前5行数据。"""
+    title = plan.get("title", "")
+    if "配对病例对照" in title:
+        return "paired"
+    if "重复测量" in title or answers.get("repeated_measures") == "是":
+        return "repeated"
+    if "配对" in title:
+        return "paired"
+    return "generic"
+
+
 def _finalize_plan(plan, answers):
     """统一出口：维度融入 + 注入唯一适用场景，使示例与选择组合一一对应。"""
     plan = _augment_example_dimensions(plan, answers)
@@ -4120,6 +4256,10 @@ def _finalize_plan(plan, answers):
     if isinstance(ex, dict):
         ex = dict(ex)
         ex["scenario"] = _scenario_label(answers)
+        # 结局类型与数据结构写入示例，供预览表生成与正文一致的观测值。
+        if not ex.get("_outcome_type"):
+            ex["_outcome_type"] = answers.get("outcome", "")
+        ex["_preview_struct"] = _preview_struct_of(plan, answers)
         plan = dict(plan)
         plan["example"] = ex
     return plan
@@ -4173,7 +4313,7 @@ def _base_analysis_plan(answers):
         if outcome == "二分类": return _paired_binary_plan(answers)
         return _paired_nonquant_plan(outcome)
     if purpose == "比较差异-独立两组或多组":
-        if outcome == "定量": return _independent_quant_plan(answers, two_groups_only=False)
+        if outcome == "定量": return _independent_quant_plan(answers, two_groups_only=bool(answers.get("_two_groups")))
         if outcome == "二分类": return _independent_binary_plan(answers)
         if outcome == "有序多分类": return _independent_ordinal_plan(answers)
         return _independent_other_plan(outcome)
@@ -4353,6 +4493,7 @@ APP_CSS = """
 .plan-tone-violet { --plan-accent: #7c5ac7; --plan-soft: #f0ebfb; }
 .plan-tone-amber { --plan-accent: #b7791f; --plan-soft: #fff3d9; }
 .plan-tone-rose { --plan-accent: #c25570; --plan-soft: #fcebf0; }
+.plan-tone-green { --plan-accent: #16a34a; --plan-soft: #e3f7ea; }
 .plan-card { background: #ffffff; border: 1px solid #e5eaf1; border-radius: 14px; padding: 22px 24px; box-shadow: 0 3px 14px rgba(15, 23, 42, 0.035); }
 .plan-example { border-top: 3px solid #2563eb; }
 .plan-example-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -4396,6 +4537,9 @@ APP_CSS = """
 .plan-report { background: #fffafb; border-color: #f4dfe5; border-left: 4px solid #c25570; }
 .plan-report-label { color: #b34461; font-size: 0.78rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 8px; }
 .plan-report-text { color: #4b5563; font-size: 0.94rem; line-height: 2; }
+.plan-case-report { border-top: 3px solid #16a34a; background: #f6fdf8; }
+.plan-case-label { color: #15803d; font-size: 0.82rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 12px; }
+.plan-case-text { color: #243527; font-size: 0.94rem; line-height: 2.05; }
 .plan-result-note { color: #8a5a20; background: #fff8e8; border: 1px dashed #efd49b; border-radius: 8px; padding: 10px 14px; margin: 12px 0; font-size: 0.84rem; line-height: 1.7; }
 .plan-step-results { padding: 4px 24px; }
 .plan-result-item { padding: 18px 0; }
@@ -4407,6 +4551,105 @@ APP_CSS = """
 .plan-result-label { color: #8a94a6; font-size: 0.74rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 5px; }
 .plan-result-text { color: #465568; font-size: 0.89rem; line-height: 1.85; }
 .plan-related-title { color: #334155; font-size: 1.02rem; font-weight: 700; margin: 28px 0 14px; }
+
+/* ===== 分析方案页视觉增强 ===== */
+/* Hero：叠加斜向光带与底部描边，提升层次 */
+.plan-hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 32%, rgba(125,211,252,.08) 68%, rgba(255,255,255,0) 100%);
+}
+.plan-hero {
+    border: 1px solid rgba(255,255,255,.16);
+    background: linear-gradient(120deg, #12304f 0%, #1e5584 58%, #1c8798 100%);
+}
+.plan-eyebrow {
+    display: inline-block; padding: 4px 12px; border-radius: 999px;
+    background: rgba(165,216,243,.16); border: 1px solid rgba(165,216,243,.35);
+    letter-spacing: 2px;
+}
+.plan-hero-meta { border-top: 1px solid rgba(255,255,255,.16); padding-top: 13px; }
+/* 章节编号：渐变底 + 柔光，更醒目 */
+.plan-section-number {
+    position: relative;
+    background: var(--plan-accent);
+    background: linear-gradient(135deg, var(--plan-accent), color-mix(in srgb, var(--plan-accent) 72%, #0b1f3a));
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(15, 23, 42, .14);
+    border: 1px solid rgba(255,255,255,.35);
+}
+.plan-section-title { letter-spacing: .3px; }
+/* 方案主卡片：更细腻的描边与悬浮反馈 */
+.plan-card, .plan-code-shell {
+    transition: box-shadow .22s ease, transform .22s ease;
+    box-shadow: 0 4px 18px rgba(15,23,42,.045), 0 1px 3px rgba(15,23,42,.04);
+}
+.plan-card:hover, .plan-code-shell:hover {
+    box-shadow: 0 12px 30px rgba(15,23,42,.10), 0 2px 6px rgba(15,23,42,.05);
+    transform: translateY(-2px);
+}
+/* 字段标签：彩色小圆点前缀 */
+.plan-field-label { display: flex; align-items: center; gap: 8px; }
+.plan-field-label::before {
+    content: ""; width: 7px; height: 7px; border-radius: 50%;
+    background: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,.12);
+}
+/* 适用场景：渐变强调块 */
+.plan-scenario {
+    background: linear-gradient(135deg, #eff5ff, #e8f1ff);
+    border: 1px solid #cfe0ff; border-left: 4px solid #2563eb;
+    border-radius: 10px;
+}
+/* 数据预览表：斑马纹 + 悬浮高亮 */
+.plan-preview-table th {
+    background: linear-gradient(180deg, #f0f5ff, #e6efff);
+    letter-spacing: .4px;
+}
+.plan-preview-table tbody tr:hover { background: #eef5ff !important; }
+/* 分析步骤：竖向连接线串起步骤圆点 */
+.plan-steps { position: relative; }
+.plan-step { position: relative; }
+.plan-steps .plan-step:not(:last-child)::before {
+    content: ""; position: absolute; left: 15px; top: 50px; bottom: -18px;
+    width: 2px; background: linear-gradient(180deg, #b9e6dd, #e3f5f3);
+}
+.plan-step-index {
+    background: linear-gradient(135deg, #2bb3a3, #0f8b8d);
+    color: #fff; border: 1px solid rgba(255,255,255,.4);
+    box-shadow: 0 3px 9px rgba(15,139,141,.28);
+}
+/* 方法规则：淡色卡片条 */
+.plan-rule {
+    background: #fff; border: 1px solid #efe8fb; border-radius: 9px;
+    padding: 9px 13px; margin-bottom: 8px;
+}
+.plan-rule-dot { background: linear-gradient(135deg, #a78bfa, #7c5ac7); }
+/* 报告建议：柔和渐变 */
+.plan-report {
+    background: linear-gradient(135deg, #fffafb, #fff4f7);
+}
+/* 结果解释：双栏卡片加顶部色条 */
+.plan-result-columns > div { position: relative; padding-top: 16px; }
+.plan-result-columns > div::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    border-radius: 9px 9px 0 0; background: #d9e2ee;
+}
+.plan-result-columns > div:first-child::before { background: linear-gradient(90deg, #7c5ac7, #a78bfa); }
+.plan-result-columns > div:last-child::before { background: linear-gradient(90deg, #c25570, #e78aa3); }
+.plan-result-label { color: #64748b; }
+/* 完整案例报告：纸张质感 + 绿色装订线 */
+.plan-case-report {
+    background: linear-gradient(180deg, #f7fdf9, #f1fbf4);
+    border: 1px solid #d6efdd; border-top: 4px solid #16a34a;
+}
+.plan-case-text {
+    background: #fff; border: 1px solid #e4f2e8; border-radius: 10px;
+    padding: 18px 20px;
+}
+/* 方法详情按钮：统一 lighter 风格 */
+.plan-related-title {
+    display: flex; align-items: center; gap: 10px;
+    padding-left: 12px; border-left: 4px solid #16a34a;
+}
 
 /* 横向六步选择卡片：原生按钮，点击后立即刷新选中状态 */
 [data-testid="stHorizontalBlock"]:has(> div .flow-card-header) {
@@ -4421,12 +4664,44 @@ APP_CSS = """
     padding: 0 7px 9px;
     box-shadow: 0 4px 14px rgba(24,45,75,.06);
 }
-[data-testid="stHorizontalBlock"]:has(> div .flow-card-header) > div:nth-child(1) { --flow-accent: #2477df; --flow-soft: #eaf2ff; }
-[data-testid="stHorizontalBlock"]:has(> div .flow-card-header) > div:nth-child(2) { --flow-accent: #8055d9; --flow-soft: #f2edff; }
-[data-testid="stHorizontalBlock"]:has(> div .flow-card-header) > div:nth-child(3) { --flow-accent: #13a8ae; --flow-soft: #e7f8f8; }
-[data-testid="stHorizontalBlock"]:has(> div .flow-card-header) > div:nth-child(4) { --flow-accent: #ee8b25; --flow-soft: #fff3e3; }
-[data-testid="stHorizontalBlock"]:has(> div .flow-card-header) > div:nth-child(5) { --flow-accent: #20a774; --flow-soft: #e9f8f1; }
-[data-testid="stHorizontalBlock"]:has(> div .flow-card-header) > div:nth-child(6) { --flow-accent: #e75b9b; --flow-soft: #ffedf6; }
+[data-testid="stHorizontalBlock"] > div:has(.flow-card-header[data-dim="outcome"]) { --flow-accent: #ee8b25; --flow-soft: #fff3e3; }
+[data-testid="stHorizontalBlock"] > div:has(.flow-card-header[data-dim="purpose"]) { --flow-accent: #8055d9; --flow-soft: #f2edff; }
+[data-testid="stHorizontalBlock"] > div:has(.flow-card-header[data-dim="group_structure"]) { --flow-accent: #e75b9b; --flow-soft: #ffedf6; }
+[data-testid="stHorizontalBlock"] > div:has(.flow-card-header[data-dim="covariates"]) { --flow-accent: #20a774; --flow-soft: #e9f8f1; }
+[data-testid="stHorizontalBlock"] > div:has(.flow-card-header[data-dim="study_design"]) { --flow-accent: #2477df; --flow-soft: #eaf2ff; }
+[data-testid="stHorizontalBlock"] > div:has(.flow-card-header[data-dim="sampling"]) { --flow-accent: #13a8ae; --flow-soft: #e7f8f8; }
+/* 两层图例条：与六列卡片同宽的 6 列网格，第2层块对齐到第5张卡片 */
+.wizard-legend {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 10px;
+    margin: 6px 0 12px;
+}
+.wizard-legend-item {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.85rem; font-weight: 600; letter-spacing: .3px;
+    padding: 7px 14px; border-radius: 9px;
+    min-width: 0;
+}
+.legend-method { grid-column: 1 / 5; }
+.legend-context { grid-column: 5 / 7; }
+@media only screen and (max-width: 900px) {
+    .wizard-legend { display: flex; flex-wrap: wrap; gap: 10px; }
+    .legend-method, .legend-context { grid-column: auto; }
+}
+.wizard-legend-item b { font-weight: 800; }
+.legend-method { color: #1e40af; background: #dbe8ff; border-left: 4px solid #2563eb; }
+.legend-context { color: #0f5f5c; background: #d3efec; border-left: 4px solid #0d9488; }
+.wizard-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
+.legend-method .wizard-legend-dot { background: #2563eb; }
+.legend-context .wizard-legend-dot { background: #0d9488; }
+/* 卡片头部的层级角标 */
+.flow-layer-tag {
+    flex: 0 0 auto; margin-left: auto;
+    font-size: 10px; font-weight: 700; letter-spacing: .3px;
+    padding: 2px 7px; border-radius: 999px; white-space: nowrap;
+    background: rgba(255,255,255,.22); color: #ffffff;
+}
 .flow-card-header {
     display: flex;
     align-items: flex-start;
@@ -4511,61 +4786,85 @@ APP_CSS = """
 
 HOME_CSS = """
 <style>
+/* 首页：深蓝医疗主题渐变背景，避免外链图片加载失败导致空白 */
 .stApp {
-    background-image: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
-    url("https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=1600&q=80");
-    background-size: cover;
-    background-position: center;
+    background: radial-gradient(1200px 600px at 12% 10%, rgba(56,189,248,.30), transparent 60%),
+                radial-gradient(1000px 520px at 88% 20%, rgba(129,140,248,.26), transparent 60%),
+                radial-gradient(900px 700px at 50% 100%, rgba(45,212,191,.16), transparent 62%),
+                linear-gradient(160deg, #0b2545 0%, #123a63 42%, #0e2f52 100%) !important;
+    background-attachment: fixed !important;
 }
-.block-container {
-    padding-top: 8rem !important;
-    padding-left: 0 !important;
-    padding-right: 0 !important;
+.block-container { padding-top: 3.2rem !important; padding-bottom: 2rem !important; }
+.wrap-all { width: 100%; text-align: center; max-width: 1120px; margin: 0 auto; }
+
+.home-hero { padding: 12px 0 26px; }
+.home-eyebrow {
+    display: inline-block; font-size: 0.82rem; font-weight: 700; letter-spacing: 2px;
+    color: #7dd3fc; background: rgba(125,211,252,.12); border: 1px solid rgba(125,211,252,.35);
+    padding: 6px 18px; border-radius: 999px; margin-bottom: 20px;
 }
-.wrap-all { width: 100%; text-align: center; }
 .main-title {
-    font-size: 3.4rem;
-    color: #ffffff !important;
-    font-weight: 700;
-    text-shadow: 3px 3px 10px rgba(0,0,0,0.7);
-    margin: 0 0 20px 0;
-    letter-spacing: 1px;
+    font-size: clamp(2rem, 4.2vw, 3.2rem);
+    color: #ffffff !important; font-weight: 800; line-height: 1.35;
+    margin: 0 0 16px 0; letter-spacing: 1px;
+    text-shadow: 0 6px 26px rgba(0,0,0,.35);
+}
+.home-subtitle {
+    color: #cfe6ff !important; font-size: clamp(1rem, 1.8vw, 1.22rem);
+    margin: 0 0 26px; line-height: 1.85; width: 100%;
+    text-align: center !important;
+    text-shadow: 0 2px 10px rgba(0,0,0,.3);
 }
 .html-btn {
-    display: inline-block;
-    font-size: 1.5rem;
-    font-weight: 700;
-    padding: 0.85rem 3rem;
-    border-radius: 50px;
-    background: #2563eb;
-    color: #ffffff !important;
-    text-decoration: none;
-    border: none;
-    cursor: pointer;
-    margin-bottom: 26px;
-    box-shadow: 0 4px 14px rgba(37,99,235,0.4);
-    transition: all 0.2s ease;
-    letter-spacing: 1px;
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 1.15rem; font-weight: 700; padding: 0.9rem 2.6rem;
+    border-radius: 999px; text-decoration: none; border: none; cursor: pointer;
+    color: #ffffff !important; letter-spacing: 1px;
+    background: linear-gradient(135deg, #38bdf8, #2563eb);
+    box-shadow: 0 10px 30px rgba(37,99,235,.45), inset 0 1px 0 rgba(255,255,255,.35);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
 .html-btn:hover {
-    background: #1d4ed8;
-    transform: scale(1.03);
-    color: #ffffff !important;
-    text-decoration: none;
+    transform: translateY(-3px); color: #ffffff !important; text-decoration: none;
+    box-shadow: 0 16px 38px rgba(37,99,235,.55), inset 0 1px 0 rgba(255,255,255,.35);
 }
-.desc-text {
-    color: #ffffff !important;
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
-    font-size: 1.15rem;
-    margin: 6px 0;
+
+.home-stats { display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; margin: 40px 0 8px; }
+.stat-card {
+    flex: 1 1 160px; max-width: 220px; padding: 20px 14px;
+    background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.18);
+    border-radius: 16px; backdrop-filter: blur(8px);
 }
+.stat-num { font-size: 2rem; font-weight: 800; color: #7dd3fc; line-height: 1.2; }
+.stat-label { font-size: 0.86rem; color: #dbeafe; margin-top: 6px; letter-spacing: .5px; }
+
+.home-features { margin: 34px 0 12px; text-align: left; }
+.feature-title { text-align: center; color: #e6f1ff; font-size: 1.1rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 18px; }
+.feature-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.feature-card {
+    background: rgba(255,255,255,.09); border: 1px solid rgba(255,255,255,.17);
+    border-radius: 16px; padding: 20px 22px; backdrop-filter: blur(8px);
+    transition: transform .18s ease, background .18s ease;
+}
+.feature-card:hover { transform: translateY(-4px); background: rgba(255,255,255,.14); }
+.feature-head { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.feature-icon {
+    width: 40px; height: 40px; flex: 0 0 40px; border-radius: 11px;
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+    background: rgba(125,211,252,.18); border: 1px solid rgba(125,211,252,.35);
+}
+.feature-name { color: #ffffff; font-size: 1.02rem; font-weight: 700; }
+.feature-desc { color: #cfe0f5; font-size: 0.9rem; line-height: 1.75; }
+
 .copy-text {
-    color: rgba(255,255,255,0.85) !important;
-    text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
-    font-size: 0.95rem;
-    margin: 8px 0;
+    color: rgba(219,234,254,.75) !important; font-size: 0.88rem;
+    margin: 26px 0 0; letter-spacing: .3px;
 }
-@media only screen and (max-width: 768px) { .main-title { font-size: 2.1rem !important; } }
+@media only screen and (max-width: 768px) {
+    .main-title { font-size: 2.1rem !important; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .stat-card { flex-basis: 45%; }
+}
 </style>
 """
 
@@ -4588,7 +4887,7 @@ def render_sidebar():
     st.sidebar.title("🧭 功能导航")
     nav = [
         ("🏠 首页", "home"),
-        ("🧭 智能方法选择", "wizard"),
+        ("📊 智能方法选择", "wizard"),
     ]
     for label, page in nav:
         if st.sidebar.button(label, key=f"nav_page_{page}",
@@ -4634,16 +4933,37 @@ def render_badges(method):
 def page_home():
     st.markdown(HOME_CSS, unsafe_allow_html=True)
     year = datetime.now().year
+    method_count = len(METHODS)
+    # Streamlit 对超长 HTML 块会截断并转义后续内容，故分区块分别渲染。
     st.markdown(
-        f"""
-        <div class="wrap-all">
-            <h1 class="main-title">🧭 公共卫生数据统计分析方法选择辅助工具 V1.0</h1>
-            <a class="html-btn" href="?goto=wizard">🚀 开始选择方法</a>
-            <p class="desc-text">六步问答（研究设计 → 研究目的 → 抽样方式 → 结局类型 → 自变量个数 → 是否重复测量）定位合适方法 · 支持 SAS / R / Python 三语言分析代码 · 附完整分析示例</p>
-            <p class="desc-text">覆盖描述分析、组间比较、相关回归、生存分析、诊断评价等 26 类常用方法</p>
-            <p class="copy-text">© {year} 长沙市疾病预防控制中心 版权所有 · 开发人员：谢赐福</p>
-        </div>
-        """,
+        f"""<div class="wrap-all"><div class="home-hero">
+        <span class="home-eyebrow">PUBLIC HEALTH STATISTICAL DECISION SUPPORT</span>
+        <h1 class="main-title">📊 公共卫生数据统计分析方法选择助手</h1>
+        <p class="home-subtitle">六步问答精准定位资料类型，自动生成分析思路、方法规则、<br>SAS / R / Python 三语言代码与完整案例报告，让统计方法选择有据可依。</p>
+        <a class="html-btn" href="?goto=wizard">🚀 开始选择方法</a>
+        </div></div>""",
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f"""<div class="wrap-all"><div class="home-stats">
+        <div class="stat-card"><div class="stat-num">{method_count}</div><div class="stat-label">常用分析方法</div></div>
+        <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">步精准定位</div></div>
+        <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">语言代码</div></div>
+        <div class="stat-card"><div class="stat-num">95%</div><div class="stat-label">可信区间</div></div>
+        </div></div>""",
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        """<div class="wrap-all"><div class="home-features"><div class="feature-title">核心能力</div><div class="feature-grid">
+        <div class="feature-card"><div class="feature-head"><span class="feature-icon">🎯</span><span class="feature-name">六步精准定位</span></div><div class="feature-desc">从结局类型、分析目的、组间结构、协变量到研究设计与抽样方式，逐步锁定与资料类型匹配的分析方法。</div></div>
+        <div class="feature-card"><div class="feature-head"><span class="feature-icon">🧪</span><span class="feature-name">前提假设检验</span></div><div class="feature-desc">正态性、方差齐性、球形性、比例优势等前提检查全部内置，参数法与非参数法选择有据可依。</div></div>
+        <div class="feature-card"><div class="feature-head"><span class="feature-icon">💻</span><span class="feature-name">三语言全流程代码</span></div><div class="feature-desc">按“描述 → 前提检查 → 方法选择 → 结果报告”组织 SAS / R / Python 代码，变量名统一为 Y、X1、X2。</div></div>
+        <div class="feature-card"><div class="feature-head"><span class="feature-icon">📑</span><span class="feature-name">完整案例报告</span></div><div class="feature-desc">给出与示例一一对应的模拟数据与结果，并把各步骤串成一段连贯报告，可直接照此撰写论文。</div></div>
+        </div></div></div>""",
+        unsafe_allow_html=True,
+    )
+    st.markdown(
+        f'<div class="wrap-all"><p class="copy-text">© {year} 长沙市疾病预防控制中心 版权所有 · 开发人员：谢赐福 · V1.0</p></div>',
         unsafe_allow_html=True,
     )
     st.stop()
@@ -4661,6 +4981,35 @@ def _cn_number(num):
         return "十"
     tens, ones = divmod(num, 10)
     return numerals[tens] + "十" + (numerals[ones] if ones else "")
+
+
+def _build_case_report(plan):
+    """把分步模拟结果串成一段连贯的完整案例报告。
+
+    严格按“分析思路”的步骤顺序逐步呈现，第 N 步对应第 N 步的具体实例与结果数据，
+    不再按关键词重排，保证结果描述与分析思路前后一一呼应。
+    """
+    ex = plan.get("example", {})
+    steps = plan.get("steps", [])
+    results = plan.get("step_results", [])
+    background = ex.get("background", "")
+    scenario = ex.get("scenario", "")
+
+    blocks = []
+    if scenario:
+        blocks.append(f"【适用场景】{scenario}")
+    if background:
+        blocks.append(f"【研究背景】{background}")
+    # 一步对一步：步骤序号、标题、具体实例、结果数据均与分析思路/结果解释一致。
+    for idx, (step, result) in enumerate(zip(steps, results), start=1):
+        step_title = step[0]
+        demo = result[0] if len(result) > 0 else ""
+        value = result[1] if len(result) > 1 else ""
+        blocks.append(f"【第{idx}步·{step_title}】{demo} 结果：{value}")
+    conclusion = plan.get("report", "")
+    if conclusion:
+        blocks.append("【结论与报告】" + conclusion)
+    return "\n".join(blocks)
 
 
 def _plan_section_heading(number, title, subtitle="", tone="blue"):
@@ -4683,11 +5032,12 @@ def render_analysis_plan(plan):
     st.markdown(
         f"""
         <div class="plan-hero">
-            <div class="plan-eyebrow">个性化统计分析方案</div>
+            <div class="plan-eyebrow">✦ 个性化统计分析方案</div>
             <div class="plan-hero-title">{html.escape(plan['title'])}</div>
             <div class="plan-hero-meta">
-                <span>示例数据</span><i></i><span>分析思路</span><i></i>
-                <span>方法规则</span><i></i><span>SAS / R / Python</span>
+                <span>📋 示例数据</span><i></i><span>🧭 分析思路</span><i></i>
+                <span>✅ 方法规则</span><i></i><span>💻 SAS / R / Python</span><i></i>
+                <span>📑 案例报告</span>
             </div>
         </div>
         """,
@@ -4779,6 +5129,17 @@ def render_analysis_plan(plan):
         )
     st.markdown("</div>", unsafe_allow_html=True)
 
+    # 连贯综合案例：把分组描述、前提检查、方法选择依据与结果串成一段完整报告。
+    _plan_section_heading(6, "完整案例报告", "把各步骤串成一段连贯的模拟报告，可直接照此撰写", "green")
+    case_text = _build_case_report(plan)
+    st.markdown(
+        f'<div class="plan-card plan-case-report">'
+        f'<div class="plan-case-label">一段式案例报告（模拟演示数据）</div>'
+        f'<div class="plan-case-text">{html.escape(case_text).replace(chr(10), "<br>")}</div>'
+        f'</div>',
+        unsafe_allow_html=True,
+    )
+
     st.markdown('<div class="plan-related-title">本方案涉及的方法详情</div>', unsafe_allow_html=True)
     related = [METHOD_BY_ID[mid] for mid in plan["methods"] if mid in METHOD_BY_ID]
     if related:
@@ -4795,24 +5156,43 @@ def render_analysis_plan(plan):
 # 向导页
 # ============================
 def render_horizontal_selector(answers):
-    """使用原生按钮同排展示六个步骤，点击即时生效并以主题色标记已选项。"""
+    """两层问卷：第1层4个核心问题决定方法，第2层2个问题修正解释。
+
+    点击即时生效，再次点击已选项取消；已选选项以主题色加深。
+    """
     themes = {
-        "study_design": ("#2477df", "#eaf2ff"),
-        "purpose": ("#8055d9", "#f2edff"),
-        "sampling": ("#13a8ae", "#e7f8f8"),
         "outcome": ("#ee8b25", "#fff3e3"),
-        "independent_count": ("#20a774", "#e9f8f1"),
-        "repeated_measures": ("#e75b9b", "#ffedf6"),
+        "purpose": ("#8055d9", "#f2edff"),
+        "group_structure": ("#e75b9b", "#ffedf6"),
+        "covariates": ("#20a774", "#e9f8f1"),
+        "study_design": ("#2477df", "#eaf2ff"),
+        "sampling": ("#13a8ae", "#e7f8f8"),
     }
-    columns = st.columns(6, gap="small")
-    for index, (dim, options) in enumerate(WIZARD_OPTIONS.items()):
-        col = columns[index]
+    # 两个层级合并为同一横排；用图例条与卡片角标区分层级。
+    st.markdown(
+        '<div class="wizard-legend">'
+        '<span class="wizard-legend-item legend-method"><i class="wizard-legend-dot"></i>'
+        '<b>第 1 层 · 决定方法</b></span>'
+        '<span class="wizard-legend-item legend-context"><i class="wizard-legend-dot"></i>'
+        '<b>第 2 层 · 修正解释</b></span>'
+        '</div>',
+        unsafe_allow_html=True,
+    )
+    # 展平六个维度，保持“决定方法”四项在前、“修正解释”两项在后。
+    dims = [d for layer in WIZARD_LAYERS.values() for d in layer]
+    layer_of = {d: layer for layer, ds in WIZARD_LAYERS.items() for d in ds}
+    layer_tag = {"method": "第 1 层", "context": "第 2 层"}
+    columns = st.columns(len(dims), gap="small")
+    for number, (col, dim) in enumerate(zip(columns, dims), start=1):
+        options = WIZARD_OPTIONS_UI[dim]
         accent, soft = themes[dim]
         selected = answers.get(dim, UNCERTAIN)
+        tag = layer_tag[layer_of[dim]]
         col.markdown(
-            f'<div class="flow-card-header" style="background:{accent}">'
-            f'<span class="flow-card-number">{index + 1}</span>'
-            f'<span class="flow-card-title">{html.escape(DIM_LABEL[dim])}</span></div>',
+            f'<div class="flow-card-header" data-dim="{dim}" style="background:{accent}">'
+            f'<span class="flow-card-number">{number}</span>'
+            f'<span class="flow-card-title">{html.escape(DIM_LABEL[dim])}</span>'
+            f'<span class="flow-layer-tag">{tag}</span></div>',
             unsafe_allow_html=True,
         )
         for option_index, option in enumerate(options):
@@ -4824,26 +5204,26 @@ def render_horizontal_selector(answers):
             ):
                 answers[dim] = UNCERTAIN if option == selected else option
                 st.session_state.wiz_done = False
-                # 清除旧 URL 选择，避免刷新时覆盖当前状态
-                for param_dim in WIZARD_OPTIONS:
+                for param_dim in WIZARD_OPTIONS_UI:
                     if f"sel_{param_dim}" in st.query_params:
                         del st.query_params[f"sel_{param_dim}"]
                 st.rerun()
 
 
 def page_wizard():
-    st.title("🧭 公共卫生数据统计分析方法选择向导")
-    st.caption("六个步骤同排展示，点击选项即可选择，再次点击已选项可取消；已选选项会自动加深为对应步骤的主题色。")
-    steps = list(WIZARD_OPTIONS.keys())
+    st.title("📊 公共卫生数据统计分析方法选择向导")
+    st.caption("六个问题横向排列：第 1 层（前四项）确定资料类型与分析方法，第 2 层（后两项）修正效应量解释与标准误。"
+               "点击选项即可选择，再次点击可取消；已选选项自动加深为对应主题色。")
+    ui_dims = list(WIZARD_OPTIONS_UI.keys())
     answers = st.session_state.wiz_answers
 
     # 选择卡片始终保留，生成方案后仅在下方追加结果，不改变选择区样式。
     render_horizontal_selector(answers)
-    selected_count = sum(answers.get(dim, UNCERTAIN) != UNCERTAIN for dim in steps)
-    st.caption(f"已选择 {selected_count} / 6 个条件；未选择的维度将按通用条件处理。")
+    selected_count = sum(answers.get(dim, UNCERTAIN) != UNCERTAIN for dim in ui_dims)
+    st.caption(f"已选择 {selected_count} / 6 个问题；第 1 层第 2 项（分析目的）为必选，其余可留空按通用条件处理。")
     c1, c2 = st.columns([1, 2])
     if c1.button("↺ 清空选择", use_container_width=True):
-        st.session_state.wiz_answers = {k: UNCERTAIN for k in WIZARD_OPTIONS}
+        st.session_state.wiz_answers = {k: UNCERTAIN for k in WIZARD_OPTIONS_UI}
         st.session_state.wiz_done = False
         st.query_params.clear()
         st.rerun()
@@ -4853,26 +5233,27 @@ def page_wizard():
         st.rerun()
 
     if st.session_state.wiz_done:
+        legacy = _ui_to_legacy(answers)
         st.success("✅ 已生成针对当前资料类型的分析方案")
-        for warning in selection_warnings(answers):
+        for warning in selection_warnings(legacy):
             st.markdown(f'<div class="note-box">{warning}</div>', unsafe_allow_html=True)
 
-        design_note = DESIGN_NOTES.get(answers.get("study_design"))
+        design_note = DESIGN_NOTES.get(legacy.get("study_design"))
         if design_note:
             st.markdown(f'<div class="tip-box">{design_note}</div>', unsafe_allow_html=True)
 
-        plan = build_analysis_plan(answers)
+        plan = build_analysis_plan(legacy)
         render_analysis_plan(plan)
 
         if st.button("🔄 重新选择"):
             st.session_state.wiz_done = False
             st.session_state.wiz_step = 1
-            st.session_state.wiz_answers = {k: UNCERTAIN for k in WIZARD_OPTIONS}
+            st.session_state.wiz_answers = {k: UNCERTAIN for k in WIZARD_OPTIONS_UI}
             st.query_params.clear()
             st.rerun()
     else:
         with st.expander("📋 当前已填条件"):
-            for dim in steps:
+            for dim in ui_dims:
                 st.write(f"- **{DIM_LABEL[dim]}**：{answers[dim]}")
 
     render_footer()
@@ -5035,7 +5416,7 @@ def page_method():
     c1, c2 = st.columns([1, 4])
     if c1.button("⬅ 返回方法解析"):
         go("analysis")
-    if c2.button("🧭 用向导重新选择方法"):
+    if c2.button("📊 用向导重新选择方法"):
         go("wizard")
     render_footer()
 
