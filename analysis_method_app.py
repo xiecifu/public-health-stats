@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-公共卫生数据统计分析方法选择辅助工具 V1.0
+公共卫生数据统计分析方法选择助手 V1.0
 
 功能：
 1. 向导式方法选择：按研究设计、研究目的、抽样方式、结局类型、自变量个数、重复测量六步生成针对性示例、分析思路和全流程代码
@@ -1790,7 +1790,7 @@ DESIGN_ANALYSIS_CONTEXT = {
 # 页面配置（必须是第一条 Streamlit 命令）
 # ============================
 st.set_page_config(
-    page_title="公共卫生数据统计分析方法选择辅助工具 V1.0",
+    page_title="公共卫生数据统计分析方法选择助手 V1.0",
     page_icon="📊",
     layout="wide",
 )
@@ -4914,7 +4914,7 @@ def render_footer():
     year = datetime.now().year
     st.caption(
         f"© {year} 长沙市疾病预防控制中心 版权所有 · 开发人员：谢赐福 · "
-        "公共卫生数据统计分析方法选择辅助工具 V1.0 · Python + Streamlit"
+        "Python + Streamlit"
     )
     st.caption("⚠️ 本工具提供方法学参考，不替代统计专业人员判断与伦理审查要求。")
 
@@ -4938,7 +4938,7 @@ def page_home():
     st.markdown(
         f"""<div class="wrap-all"><div class="home-hero">
         <span class="home-eyebrow">PUBLIC HEALTH STATISTICAL DECISION SUPPORT</span>
-        <h1 class="main-title">📊 公共卫生数据统计分析方法选择助手</h1>
+        <h1 class="main-title">📊 公共卫生数据统计分析方法选择助手 V1.0</h1>
         <p class="home-subtitle">六步问答精准定位资料类型，自动生成分析思路、方法规则、<br>SAS / R / Python 三语言代码与完整案例报告，让统计方法选择有据可依。</p>
         <a class="html-btn" href="?goto=wizard">🚀 开始选择方法</a>
         </div></div>""",
@@ -4963,7 +4963,7 @@ def page_home():
         unsafe_allow_html=True,
     )
     st.markdown(
-        f'<div class="wrap-all"><p class="copy-text">© {year} 长沙市疾病预防控制中心 版权所有 · 开发人员：谢赐福 · V1.0</p></div>',
+        f'<div class="wrap-all"><p class="copy-text">© {year} 长沙市疾病预防控制中心 版权所有 · 开发人员：谢赐福</p></div>',
         unsafe_allow_html=True,
     )
     st.stop()
@@ -5211,7 +5211,7 @@ def render_horizontal_selector(answers):
 
 
 def page_wizard():
-    st.title("📊 公共卫生数据统计分析方法选择向导")
+    st.title("📊 公共卫生数据统计分析方法选择助手 V1.0")
     st.caption("六个问题横向排列：第 1 层（前四项）确定资料类型与分析方法，第 2 层（后两项）修正效应量解释与标准误。"
                "点击选项即可选择，再次点击可取消；已选选项自动加深为对应主题色。")
     ui_dims = list(WIZARD_OPTIONS_UI.keys())
