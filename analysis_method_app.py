@@ -30,8 +30,8 @@ METHODS = [
         "category": "描述性分析",
         "name": "连续变量描述（均数 / 中位数）",
         "tags": ["描述", "均数", "标准差", "中位数", "四分位数", "正态分布", "偏态"],
-        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
-        "purpose": ['描述现状'],
+        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '干预性研究'],
+        "purpose": [],
         "sampling": ['简单随机抽样', '分层抽样', '整群随机', '多阶段抽样/复杂抽样'],
         "outcome": ['定量'],
         "independent_count": ['1个'],
@@ -105,8 +105,8 @@ print(out)
         "category": "描述性分析",
         "name": "分类变量描述（率与构成比）",
         "tags": ["描述", "率", "构成比", "频数", "百分比", "患病率"],
-        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
-        "purpose": ['描述现状'],
+        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '干预性研究'],
+        "purpose": [],
         "sampling": ['简单随机抽样', '分层抽样', '整群随机', '多阶段抽样/复杂抽样'],
         "outcome": ['二分类', '无序多分类', '有序多分类'],
         "independent_count": ['1个'],
@@ -164,7 +164,7 @@ print(f'患病率 {k/n:.2%}, 95%CI {lo:.2%}~{hi:.2%}')
         "category": "均数比较与秩和检验",
         "name": "单样本 t 检验",
         "tags": ["t检验", "单样本", "均数", "与总体均数比较"],
-        "study_design": ['横断面研究（现况调查）', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '队列研究', '干预性研究'],
         "purpose": ['比较差异-单组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['定量'],
@@ -210,7 +210,7 @@ print(f'均数差 95%CI: {ci.low:.3f} ~ {ci.high:.3f}')
         "category": "均数比较与秩和检验",
         "name": "两独立样本 t 检验（含 Welch 校正）",
         "tags": ["t检验", "两独立样本", "成组", "方差齐性", "Welch"],
-        "study_design": ['横断面研究（现况调查）', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '队列研究', '干预性研究'],
         "purpose": ['比较差异-独立两组或多组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['定量'],
@@ -261,7 +261,7 @@ print(f't={res.statistic:.4f}, P={res.pvalue:.4g}')
         "category": "均数比较与秩和检验",
         "name": "配对 t 检验",
         "tags": ["t检验", "配对", "前后比较", "自身对照"],
-        "study_design": ['队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['队列研究', '干预性研究'],
         "purpose": ['比较差异-配对两组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['定量'],
@@ -306,7 +306,7 @@ print('差值 95%CI:', res.confidence_interval())
         "category": "均数比较与秩和检验",
         "name": "Mann-Whitney U 检验（两独立样本秩和检验）",
         "tags": ["秩和检验", "非参数", "两独立样本", "偏态", "等级资料"],
-        "study_design": ['横断面研究（现况调查）', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '队列研究', '干预性研究'],
         "purpose": ['比较差异-独立两组或多组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['定量', '有序多分类'],
@@ -352,7 +352,7 @@ print(df.groupby('group')['cost'].median())
         "category": "均数比较与秩和检验",
         "name": "Wilcoxon 符号秩检验（配对资料）",
         "tags": ["符号秩", "非参数", "配对", "前后比较", "偏态"],
-        "study_design": ['队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['队列研究', '干预性研究'],
         "purpose": ['比较差异-配对两组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['定量', '有序多分类'],
@@ -395,7 +395,7 @@ print('差值中位数:', (df['after']-df['before']).median())
         "category": "均数比较与秩和检验",
         "name": "单因素方差分析（≥2组比较）",
         "tags": ["方差分析", "ANOVA", "多组比较", "F检验", "事后比较"],
-        "study_design": ['横断面研究（现况调查）', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '队列研究', '干预性研究'],
         "purpose": ['比较差异-独立两组或多组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['定量'],
@@ -454,7 +454,7 @@ print(pairwise_tukeyhsd(df['score'], df['group']))
         "category": "均数比较与秩和检验",
         "name": "Kruskal-Wallis H 检验（≥3组比较）",
         "tags": ["秩和检验", "非参数", "多组比较", "偏态", "等级资料"],
-        "study_design": ['横断面研究（现况调查）', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '队列研究', '干预性研究'],
         "purpose": ['比较差异-独立两组或多组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['定量', '有序多分类'],
@@ -507,7 +507,7 @@ for a, b in itertools.combinations(names, 2):
         "category": "均数比较与秩和检验",
         "name": "重复测量方差分析 / 线性混合模型",
         "tags": ["重复测量", "纵向数据", "混合效应", "随时间变化", "球形性"],
-        "study_design": ['队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['队列研究', '干预性研究'],
         "purpose": ['比较差异-配对两组', '比较差异-独立两组或多组', '分析关联'],
         "sampling": ['简单随机抽样', '分层抽样', '整群随机', '多阶段抽样/复杂抽样'],
         "outcome": ['定量'],
@@ -564,7 +564,7 @@ print(res.summary())
         "category": "分类资料与率的比较",
         "name": "行×列表卡方检验（独立样本）",
         "tags": ["卡方", "率的比较", "四格表", "列联表", "R×C"],
-        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '干预性研究'],
         "purpose": ['比较差异-独立两组或多组', '分析关联'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['二分类', '无序多分类', '有序多分类'],
@@ -613,7 +613,7 @@ print('理论频数最小值为', expected.min())
         "category": "分类资料与率的比较",
         "name": "Fisher 确切概率法",
         "tags": ["Fisher", "确切概率", "四格表", "小样本", "理论频数"],
-        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '干预性研究'],
         "purpose": ['比较差异-独立两组或多组', '分析关联'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['二分类'],
@@ -657,7 +657,7 @@ print(f'OR={odds:.4f}, Fisher exact P={p:.4g}')
         "category": "分类资料与率的比较",
         "name": "McNemar 配对卡方检验",
         "tags": ["配对", "卡方", "前后比较", "四格表", "一致性"],
-        "study_design": ['队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['队列研究', '干预性研究'],
         "purpose": ['比较差异-配对两组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['二分类'],
@@ -707,7 +707,7 @@ print('Kappa 及95%CI:', cohens_kappa(tab.values))
         "category": "分类资料与率的比较",
         "name": "趋势卡方检验（Cochran-Armitage）",
         "tags": ["趋势检验", "卡方", "剂量反应", "有序", "率"],
-        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '干预性研究'],
         "purpose": ['比较差异-独立两组或多组', '分析关联'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['二分类', '有序多分类'],
@@ -805,7 +805,7 @@ print('HM 合并 OR =', st.oddsratio_pooled)
         "category": "相关与回归",
         "name": "Pearson 直线相关分析",
         "tags": ["相关", "Pearson", "线性相关", "连续变量"],
-        "study_design": ['横断面研究（现况调查）', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '队列研究', '干预性研究'],
         "purpose": ['分析关联'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['定量'],
@@ -852,7 +852,7 @@ print(f'r 的 95%CI: {ci.low:.3f} ~ {ci.high:.3f}')
         "category": "相关与回归",
         "name": "Spearman 秩相关分析",
         "tags": ["相关", "Spearman", "秩相关", "等级资料", "偏态"],
-        "study_design": ['横断面研究（现况调查）', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '队列研究', '干预性研究'],
         "purpose": ['分析关联'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['定量', '有序多分类'],
@@ -893,7 +893,7 @@ print(f'rho={rho:.4f}, P={p:.4g}')
         "category": "相关与回归",
         "name": "多重线性回归",
         "tags": ["回归", "线性", "连续结局", "混杂校正", "影响因素"],
-        "study_design": ['横断面研究（现况调查）', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '队列研究', '干预性研究'],
         "purpose": ['分析关联', '预测建模', '比较差异-独立两组或多组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['定量'],
@@ -943,7 +943,7 @@ from statsmodels.stats.outliers_influence import variance_inflation_factor
         "category": "相关与回归",
         "name": "二元 Logistic 回归",
         "tags": ["回归", "logistic", "二分类结局", "危险因素", "OR", "预测模型"],
-        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '干预性研究'],
         "purpose": ['分析关联', '预测建模', '比较差异-独立两组或多组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['二分类'],
@@ -996,7 +996,7 @@ print('95%CI ='); print(np.exp(fit.conf_int()))
         "category": "相关与回归",
         "name": "有序 Logistic 回归（累积比数模型）",
         "tags": ["回归", "有序logistic", "等级结局", "比例优势", "累积比数"],
-        "study_design": ['横断面研究（现况调查）', '队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['横断面研究（现况调查）', '队列研究', '干预性研究'],
         "purpose": ['分析关联', '预测建模', '比较差异-独立两组或多组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['有序多分类'],
@@ -1035,7 +1035,7 @@ print(res.summary())
 """
         },
         "example": {
-            "background": "一项临床试验比较新药与对照药对某病的疗效，疗效分为无效、好转、显效三级，欲评价新药疗效并校正年龄与性别。",
+            "background": "一项干预性研究比较新药与对照药对某病的疗效，疗效分为无效、好转、显效三级，欲评价新药疗效并校正年龄与性别。",
             "data": "df 含 effect（1=无效，2=好转，3=显效）、treatment（0=对照，1=新药）、age、sex。",
             "steps": "① 描述各组疗效等级构成；② 拟合累积比数模型；③ 比例优势假设检验；④ 计算比例优势比 OR。",
             "interpret": "比例优势假设检验 P=0.63（满足）。新药组的比例优势比 OR=2.45（95%CI 1.53~3.92，P<0.001），即新药组达到更好疗效等级的优势约为对照组的 2.45 倍。"
@@ -1046,7 +1046,7 @@ print(res.summary())
         "category": "相关与回归",
         "name": "Poisson 回归（计数资料）",
         "tags": ["回归", "Poisson", "计数", "发病密度", "稀有事件", "RR"],
-        "study_design": ['队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['队列研究', '干预性研究'],
         "purpose": ['分析关联', '预测建模', '比较差异-独立两组或多组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['计数'],
@@ -1102,7 +1102,7 @@ print(fit.summary()); print('RR =', np.exp(fit.params))
         "category": "生存分析与纵向数据",
         "name": "Kaplan-Meier 生存曲线与 Log-rank 检验",
         "tags": ["生存分析", "Kaplan-Meier", "Log-rank", "生存率", "删失"],
-        "study_design": ['队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['队列研究', '干预性研究'],
         "purpose": ['生存分析', '比较差异-独立两组或多组'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['生存时间'],
@@ -1159,7 +1159,7 @@ print(res)
         "category": "生存分析与纵向数据",
         "name": "Cox 比例风险回归模型",
         "tags": ["生存分析", "Cox", "风险比", "HR", "比例风险", "多因素"],
-        "study_design": ['队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['队列研究', '干预性研究'],
         "purpose": ['生存分析', '分析关联', '预测建模'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['生存时间'],
@@ -1191,10 +1191,10 @@ library(survival); cox.zph(fit)      # PH 假设检验，P>0.05 满足
             "Python": r"""from lifelines import CoxPHFitter
 
 cph = CoxPHFitter()
-cph.fit(df[['time','status','age','stage','treatment']],
+cph.fit(df[['time', 'status', 'age', 'stage', 'treatment']],
         duration_col='time', event_col='status')
 cph.print_summary()
-cph.check_assumptions(df[['time','status','age','stage','treatment']])
+cph.check_assumptions(df[['time', 'status', 'age', 'stage', 'treatment']])
 """
         },
         "example": {
@@ -1209,10 +1209,10 @@ cph.check_assumptions(df[['time','status','age','stage','treatment']])
         "category": "生存分析与纵向数据",
         "name": "广义估计方程（GEE）",
         "tags": ["GEE", "纵向数据", "重复测量", "聚类相关", "群体健康"],
-        "study_design": ['队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['队列研究', '干预性研究'],
         "purpose": ['分析关联', '比较差异-配对两组', '比较差异-独立两组或多组', '预测建模'],
         "sampling": ['简单随机抽样', '分层抽样', '整群随机', '多阶段抽样/复杂抽样'],
-        "outcome": ['定量', '二分类', '计数'],
+        "outcome": ['定量', '二分类'],
         "independent_count": ['1个', '2个及以上'],
         "repeated_measures": ['是'],
         "scenario": "分析具有组内相关性的数据：同一对象多次随访测量、整群抽样中同一群组成员的数据，结局可为连续、二分类或计数。",
@@ -1260,7 +1260,7 @@ print(fit.summary())
         "category": "生存分析与纵向数据",
         "name": "线性混合效应模型",
         "tags": ["混合效应", "随机效应", "多层模型", "个体特异", "缺失值"],
-        "study_design": ['队列研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
+        "study_design": ['队列研究', '干预性研究'],
         "purpose": ['分析关联', '比较差异-配对两组', '比较差异-独立两组或多组', '预测建模'],
         "sampling": ['简单随机抽样', '分层抽样', '整群随机', '多阶段抽样/复杂抽样'],
         "outcome": ['定量'],
@@ -1312,7 +1312,7 @@ print(res.summary())
         "category": "诊断评价与专题方法",
         "name": "ROC 曲线与诊断效能评价",
         "tags": ["ROC", "AUC", "诊断试验", "敏感度", "特异度", "截断值"],
-        "study_design": ['临床试验（包括诊断/筛查评价）'],
+        "study_design": ['干预性研究'],
         "purpose": ['诊断评价', '预测建模'],
         "sampling": ['简单随机抽样', '分层抽样', '整群随机', '多阶段抽样/复杂抽样'],
         "outcome": ['定量', '二分类', '有序多分类'],
@@ -1366,7 +1366,7 @@ print(f'最佳截断值={thresholds[best]:.3f}, '
         "category": "分类资料与率的比较",
         "name": "Bowker 对称性检验（配对多分类）",
         "tags": ["配对", "无序多分类", "对称性", "Bowker", "McNemar推广"],
-        "study_design": ['横断面研究（现况调查）', '病例对照研究', '临床试验（包括诊断/筛查评价）'],
+        "study_design": ['横断面研究（现况调查）', '病例对照研究', '干预性研究'],
         "purpose": ['比较差异-配对两组'],
         "sampling": ['简单随机抽样', '分层抽样'],
         "outcome": ['无序多分类'],
@@ -1411,7 +1411,7 @@ print('Kappa 及95%CI:', cohens_kappa(tab.values))
         "category": "相关与回归",
         "name": "多项 Logistic 回归（无序多分类）",
         "tags": ["回归", "多分类", "无序", "多项logistic", "相对风险比"],
-        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '临床试验（包括诊断/筛查评价）'],
+        "study_design": ['横断面研究（现况调查）', '病例对照研究', '队列研究', '干预性研究'],
         "purpose": ['分析关联', '预测建模'],
         "sampling": ['简单随机抽样', '分层抽样', '多阶段抽样/复杂抽样'],
         "outcome": ['无序多分类'],
@@ -1458,10 +1458,10 @@ print('RR ='); print(fit.params.apply(__import__('numpy').exp))
         "category": "诊断评价与专题方法",
         "name": "复杂抽样加权分析（分层/整群/多阶段）",
         "tags": ["抽样权重", "分层抽样", "整群随机", "多阶段抽样", "设计效应", "svydesign", "Taylor线性化"],
-        "study_design": ['横断面研究（现况调查）', '队列研究', '病例对照研究', '临床试验（包括诊断/筛查评价）', '社区干预试验'],
-        "purpose": ['描述现状', '比较差异-单组', '比较差异-配对两组', '比较差异-独立两组或多组', '分析关联', '预测建模', '生存分析', '诊断评价'],
+        "study_design": ['横断面研究（现况调查）', '队列研究', '病例对照研究', '干预性研究'],
+        "purpose": ['比较差异-单组', '比较差异-配对两组', '比较差异-独立两组或多组', '分析关联', '预测建模', '生存分析', '诊断评价'],
         "sampling": ['分层抽样', '整群随机', '多阶段抽样/复杂抽样'],
-        "outcome": ['定量', '二分类', '无序多分类', '有序多分类', '计数', '生存时间'],
+        "outcome": ['定量', '二分类', '无序多分类', '有序多分类', '生存时间'],
         "independent_count": ['1个', '2个及以上'],
         "repeated_measures": ['否', '是'],
         "scenario": "分层、整群或多阶段复杂抽样资料：需利用层（stratum）、初级抽样单元（psu/cluster）和抽样权重（weight）进行设计一致的估计与推断，不能直接套用简单随机抽样的标准误。",
@@ -1592,17 +1592,16 @@ WIZARD_LAYERS = {
 
 # UI 层的 6 个问题及其选项（group_structure / covariates 为新增合成维度）
 WIZARD_OPTIONS_UI = {
-    "outcome": ["定量", "二分类", "无序多分类", "有序多分类", "计数", "生存时间"],
-    "purpose": ["描述现状", "比较差异", "分析关联", "预测建模", "诊断评价"],
+    "outcome": ["定量", "二分类", "无序多分类", "有序多分类", "生存时间"],
+    "purpose": ["比较差异", "分析关联", "预测建模", "诊断评价"],
     "group_structure": ["单组", "配对设计", "独立两组", "独立多组", "重复测量"],
     "covariates": ["单因素", "多因素调整"],
-    "study_design": ["横断面研究（现况调查）", "病例对照研究", "队列研究", "临床试验", "社区干预试验"],
+    "study_design": ["横断面研究（现况调查）", "病例对照研究", "队列研究", "干预性研究"],
     "sampling": ["简单随机抽样", "分层抽样", "整群随机", "多阶段抽样/复杂抽样"],
 }
 
 # UI 选项文案 -> 旧 purpose 值（比较差异需结合 group_structure，见映射函数）
 _PURPOSE_UI_TO_LEGACY = {
-    "描述现状": "描述现状",
     "分析关联": "分析关联",
     "预测建模": "预测建模",
     "诊断评价": "诊断评价",
@@ -1612,15 +1611,14 @@ _PURPOSE_UI_TO_LEGACY = {
 # 兼容旧代码：WIZARD_OPTIONS 仍指向旧键集合（方法库筛选、会话迁移等使用）
 WIZARD_OPTIONS = {
     "study_design": [
-        "横断面研究（现况调查）", "病例对照研究", "队列研究",
-        "临床试验", "社区干预试验",
+        "横断面研究（现况调查）", "病例对照研究", "队列研究", "干预性研究",
     ],
     "purpose": [
-        "描述现状", "比较差异-单组", "比较差异-配对两组", "比较差异-独立两组或多组",
+        "比较差异-单组", "比较差异-配对两组", "比较差异-独立两组或多组",
         "分析关联", "预测建模", "生存分析", "诊断评价",
     ],
     "sampling": ["简单随机抽样", "分层抽样", "整群随机", "多阶段抽样/复杂抽样"],
-    "outcome": ["定量", "二分类", "无序多分类", "有序多分类", "计数", "生存时间"],
+    "outcome": ["定量", "二分类", "无序多分类", "有序多分类", "生存时间"],
     "independent_count": ["1个", "2个及以上"],
     "repeated_measures": ["是", "否"],
 }
@@ -1678,8 +1676,8 @@ def _ui_to_legacy(ui):
 
     # 生存分析：结局为生存时间且目的为比较/关联时，显式触发生存方案
     if outcome == "生存时间":
-        if p_ui in {"描述现状", "诊断评价"}:
-            legacy["purpose"] = _PURPOSE_UI_TO_LEGACY.get(p_ui, "描述现状")
+        if p_ui == "诊断评价":
+            legacy["purpose"] = "诊断评价"
         elif p_ui == "预测建模":
             legacy["purpose"] = "预测建模"
         else:
@@ -1695,94 +1693,45 @@ SCORE_WEIGHTS = {
 
 # 不同研究设计的解读提示（分析方案结果页展示）
 DESIGN_NOTES = {
-    "横断面研究（现况调查）": "横断面研究通常只能分析关联，不能直接推断因果；患病率比较可用卡方检验或 Logistic 回归。",
-    "病例对照研究": "病例对照研究不能直接计算发病率或死亡率，通常用 Logistic 回归估计 OR；生存分析需特别谨慎。",
-    "队列研究": "队列研究可计算 RR/HR；若结局较常见，Logistic 的 OR 可能高估 RR，可考虑 Poisson 回归稳健方差。",
-    "临床试验（包括诊断/筛查评价）": "随机分组设计可支持因果推断；诊断/筛查评价优先看 ROC、敏感度与特异度。",
-    "社区干预试验": "以社区或群体为随机单位时需考虑群内相关，优先考虑 GEE 或混合效应模型。",
+    "横断面研究（现况调查）": "横断面研究的暴露与结局同期测量，只能分析关联，不能推断因果；分类结局多因素优先 Poisson/负二项回归估计 RR（患病率比）。",
+    "病例对照研究": "病例对照研究按结局抽样，不能直接计算发病率或 RR；分类结局只能用 Logistic 回归估计 OR，若个体匹配须用条件 Logistic（以 pair 分层）。",
+    "队列研究": "队列研究有明确时间先后，可计算发病率、RR 与 HR；分类结局多因素优先 Poisson（稳健方差）或负二项回归估计 RR。",
+    "干预性研究": "干预性研究（含个体或群体随机）可支持因果推断，主要分析遵循 ITT 原则；分类结局多因素优先 Poisson/负二项回归估计 RR；若以社区/群体为随机单位，还需估计 ICC 并用 GEE 或混合模型。",
 }
 
-# 研究设计对分析方案的深度约束：不同设计在因果解释、效应量选择、适用边界上本质不同。
+# 研究设计对分类结局分析的影响：定量结局不受研究设计影响；分类结局的多因素模型与效应量由设计决定。
 DESIGN_ANALYSIS_CONTEXT = {
     "横断面研究（现况调查）": {
         "label": "横断面现况调查",
         "forbid_survival": True,
-        "bg": "本资料来自横断面现况调查：暴露与结局在同一时点测量，无时间先后证据，只能描述患病率与关联，不能推断因果。",
-        "step": ("研究设计适用性", "确认暴露与结局为同期测量，结论只能表述为关联而非因果；横断面研究不能计算发病率、RR 或 HR，效应量用患病率与优势比 OR。"),
-        "step_result": ("明确设计为横断面现况调查，暴露与结局同时测量。",
-                        "横断面设计只能估计患病率与暴露-结局关联（如患病优势比 OR=1.70，95%CI 0.96～3.02），不作因果推断，不报告发病率或 RR。"),
-        "decision": "横断面设计只能报告患病率与 OR（患病优势比），不得表述为 RR 或因果效应。",
-        "report": "横断面研究只能描述某一时点的患病率与关联，OR 为患病优势比，不能解释为发病风险比或因果效应；如为罕见病可用 OR 近似 RR。",
-        "code": {
-            "SAS": "/* 横断面研究：只描述患病率与关联，不推断因果，不计算 RR/发病率 */\nproc freq data=df; tables X1*Y / chisq risklimits; run;",
-            "R": "# 横断面研究：OR 为患病优势比，不能解释为 RR\nfit <- glm(Y ~ X1 + X2, data=df, family=binomial); exp(cbind(OR=coef(fit), confint(fit)))",
-            "Python": "# 横断面研究：仅报告患病率与 OR，不作因果推断\nimport statsmodels.formula.api as smf\nfit = smf.logit('Y ~ X1 + X2', data=df).fit()\nprint('OR =', fit.params.apply(__import__('numpy').exp))",
-        },
-        "methods": [],
+        "bg": "本资料来自横断面现况调查：暴露与结局在同一时点测量，无时间先后证据，结论只能表述为关联，不能推断因果。",
+        "effect": "RR",
+        "multi_method": "poisson",
+        "report": "横断面研究只能描述某一时点的患病率与关联，多因素优先 Poisson 稳健方差（过度离散用负二项）报告患病率比 RR，不表述为因果效应。",
     },
     "病例对照研究": {
         "label": "病例对照研究",
         "forbid_survival": True,
         "bg": "本资料来自病例对照研究：先按结局（病例/对照）抽样，再回顾性追溯暴露史，不能直接计算发病率或 RR。",
-        "step": ("研究设计适用性", "病例对照研究按结局抽样，效应量只能用 OR；若个体按年龄、性别等匹配，单因素用 McNemar 检验、多因素用条件 Logistic 回归，普通 Logistic 会浪费匹配信息。"),
-        "step_result": ("确认按病例/对照抽样并回顾暴露史。",
-                        "病例对照设计无法计算发病率与 RR，报告 OR=1.70（95%CI 0.96～3.02）；若为匹配设计，单因素用 McNemar，多因素用条件 Logistic 回归。"),
-        "decision": "病例对照研究效应量用 OR，结局常见时 OR 会高估 RR；匹配病例对照用 McNemar/条件 Logistic，不能用普通卡方或普通 Logistic。",
-        "report": "病例对照研究不能计算发病率或 RR，只能用 OR 表示关联强度；如为匹配设计，须用条件 Logistic 回归控制匹配因素，不能当作独立样本处理。",
-        "code": {
-            "SAS": "/* 病例对照研究：效应量用 OR，不能计算发病率/RR */\nproc logistic data=df descending; model Y(event='1')=X1 X2 / clodds=wald; run;",
-            "R": "# 病例对照研究：OR 不能解释为 RR\nfit <- glm(Y ~ X1 + X2, data=df, family=binomial); exp(cbind(OR=coef(fit), confint(fit)))",
-            "Python": "# 病例对照研究：报告 OR，不计算发病率/RR\nimport statsmodels.formula.api as smf\nfit = smf.logit('Y ~ X1 + X2', data=df).fit()\nprint('OR =', fit.params.apply(__import__('numpy').exp))",
-        },
-        "methods": [],
+        "effect": "OR",
+        "multi_method": "logistic",
+        "report": "病例对照研究不能计算发病率或 RR，只能用 Logistic 回归报告 OR；若为匹配设计须用条件 Logistic（以 pair 分层），不能当作独立样本。",
     },
     "队列研究": {
         "label": "队列研究",
         "forbid_survival": False,
-        "bg": "本资料来自队列研究：先按暴露分组再前瞻性随访观察结局，有时间先后，可计算发病率、RR 与 HR。",
-        "step": ("研究设计适用性", "队列研究可计算发病率与 RR/HR；若结局常见使 OR 高估 RR，可改用 Poisson 回归稳健方差或 log-binomial 模型直接估计 RR。"),
-        "step_result": ("确认按暴露分组并随访观察结局发生。",
-                        "队列研究可计算发病率与 RR：暴露组 30.0%、非暴露组 20.3%，RR=1.48（95%CI 0.95～2.29）；结局常见时 Logistic 的 OR=1.70 会高估 RR。"),
-        "decision": "队列研究优先报告 RR 或 HR；结局常见时 OR 高估 RR，可考虑 Poisson 稳健方差或 log-binomial。",
-        "report": "队列研究可计算发病率、RR 与 HR，时间顺序明确；结局常见时 Logistic 的 OR 会高估 RR，建议报告 RR 或用 Poisson 稳健方差。",
-        "code": {
-            "SAS": "/* 队列研究：可直接估计 RR；结局常见时避免只报 OR */\nproc genmod data=df descending; model Y(event='1')=X1 X2 / dist=poisson link=log; run;",
-            "R": "# 队列研究：用 Poisson 稳健方差估计 RR\nfit <- glm(Y ~ X1 + X2, data=df, family=poisson(link='log')); exp(cbind(RR=coef(fit), confint(fit)))",
-            "Python": "# 队列研究：Poisson 稳健方差估计 RR\nimport statsmodels.api as sm\nfit = sm.GLM(df['Y'], sm.add_constant(df[['X1','X2']]), family=sm.families.Poisson()).fit(cov_type='HC0')\nprint('RR =', fit.params.apply(__import__('numpy').exp))",
-        },
-        "methods": [],
+        "bg": "本资料来自队列研究：先按暴露分组再前瞻性随访观察结局，有时间先后，可计算发病率与 RR。",
+        "effect": "RR",
+        "multi_method": "poisson",
+        "report": "队列研究可计算发病率与 RR；分类结局多因素优先 Poisson 稳健方差（过度离散用负二项）直接估计 RR，避免常见结局时 OR 高估 RR。",
     },
-    "临床试验（包括诊断/筛查评价）": {
-        "label": "随机对照试验",
+    "干预性研究": {
+        "label": "干预性研究",
         "forbid_survival": False,
-        "bg": "本资料来自随机对照试验：随机分组使组间基线可比，能支持因果推断；主要分析遵循 ITT（意向性治疗）原则。",
-        "step": ("研究设计适用性", "随机分组支持因果推断；主要分析按 ITT 原则纳入全部随机对象，不按实际接受治疗分组；依从性差时补做 PP 分析作为敏感性分析。"),
-        "step_result": ("确认随机分组并遵循 ITT 原则。",
-                        "ITT 分析纳入全部随机对象 300 例，治疗组与对照组基线均衡；主要结论基于 ITT，PP 分析作敏感性分析且方向一致，结论稳健。"),
-        "decision": "随机对照试验支持因果推断；主要分析用 ITT，PP 分析仅作敏感性分析，不替代主分析。",
-        "report": "随机对照试验可支持因果推断；主要分析按 ITT 原则，报告绝对效应、NNT 与相对效应；诊断/筛查评价重点看 ROC、敏感度与特异度。",
-        "code": {
-            "SAS": "/* RCT：ITT 分析，按随机分组纳入全部对象 */\nproc logistic data=df descending; model Y(event='1')=X1 X2; run;",
-            "R": "# RCT：ITT 分析，按随机分组（X1）而非实际治疗分组\nfit <- glm(Y ~ X1 + X2, data=df, family=binomial); exp(cbind(OR=coef(fit), confint(fit)))",
-            "Python": "# RCT：ITT 分析，按随机分组 X1 分析全部对象\nimport statsmodels.formula.api as smf\nfit = smf.logit('Y ~ X1 + X2', data=df).fit()\nprint('OR =', fit.params.apply(__import__('numpy').exp))",
-        },
-        "methods": [],
-    },
-    "社区干预试验": {
-        "label": "社区干预试验",
-        "forbid_survival": False,
-        "bg": "本资料来自社区干预试验：以社区（群体）为随机单位，个体结局存在群内相关，需估计 ICC 并用 GEE 或混合效应模型。",
-        "step": ("研究设计适用性", "以社区为随机单位，个体不独立；需估计群内相关系数 ICC，用 GEE 或混合效应模型处理群内相关，否则标准误被低估、P 值偏小。"),
-        "step_result": ("确认以社区为随机单位并评估群内相关。",
-                        "共 20 个社区，平均群大小 28 人；空模型 ICC=0.09，设计效应 DEFF≈3.43，须用 GEE/混合模型，不能把个体当独立样本。"),
-        "decision": "社区干预试验以群体为随机单位，须用 GEE 或混合效应模型处理群内相关，并报告 ICC。",
-        "report": "社区干预试验以社区为随机单位，必须估计 ICC 并用 GEE 或混合效应模型，不能把个体当独立样本；效应报告应说明群内相关与设计效应。",
-        "code": {
-            "SAS": "/* 社区干预试验：用 GEE 处理群内相关 */\nproc genmod data=df descending; class cluster; model Y(event='1')=X1 X2 / dist=bin link=log; repeated subject=cluster / type=exch corrw; run;",
-            "R": "# 社区干预试验：GEE 处理群内相关\nlibrary(geepack); fit <- geepack::gee(Y ~ X1 + X2, id=cluster, data=df, family=binomial(), corstr='exchangeable'); summary(fit)",
-            "Python": "# 社区干预试验：GEE 处理群内相关\nimport statsmodels.api as sm\nfit = sm.GEE.from_formula('Y ~ X1 + X2', groups='cluster', data=df, family=sm.families.Binomial()).fit()\nprint(fit.summary())",
-        },
-        "methods": ["gee", "mixed_model"],
+        "bg": "本资料来自干预性研究：随机分组使组间基线可比，可支持因果推断；主要分析遵循 ITT（意向性治疗）原则。",
+        "effect": "RR",
+        "multi_method": "poisson",
+        "report": "干预性研究按 ITT 原则纳入全部随机对象，分类结局多因素优先 Poisson 稳健方差（过度离散用负二项）报告 RR，并可补充绝对效应与 NNT；若为群体随机，需额外估计 ICC 并用 GEE/混合模型。",
     },
 }
 
@@ -1915,7 +1864,7 @@ DIM_LABEL = {
 }
 
 WIZARD_QUESTIONS = {
-    "outcome": ("① 主要结局是什么类型？", "结局类型决定方法族：定量、二分类、多分类、计数与生存时间各用不同模型。"),
+    "outcome": ("① 主要结局是什么类型？", "结局类型决定方法族：定量、二分类、多分类与生存时间各用不同模型。"),
     "purpose": ("② 这项研究主要想做什么？", "描述、比较、关联、预测或诊断评价；生存分析由结局选择“生存时间”自动触发。"),
     "group_structure": ("③ 比较的组间结构是什么？", "单组/配对/独立两组/独立多组/重复测量互斥；非比较目的可忽略此项。"),
     "covariates": ("④ 是否调整协变量？", "单因素或纳入多个自变量的多因素模型；关联与预测建模常用多因素。"),
@@ -2147,7 +2096,7 @@ print(range(df$weight))  # 检查极端权重
 des <- svydesign(~psu, strata=~stratum, weights=~weight, data=df, nest=TRUE)
 print(des)  # 核对层数、PSU 数与权重总和""",
         "Python": """import pandas as pd
-print(df[['stratum','psu','weight']].describe(include='all'))
+print(df[['stratum', 'psu', 'weight']].describe(include='all'))
 print('PSU 数:', df['psu'].nunique(), '层数:', df['stratum'].nunique())
 print('权重范围:', df['weight'].min(), df['weight'].max())""",
     },
@@ -2230,7 +2179,7 @@ library(ResourceSelection); hoslem.test(fit$y, fitted(fit))
 import pandas as pd
 import statsmodels.api as sm
 from statsmodels.stats.outliers_influence import variance_inflation_factor
-X = pd.get_dummies(df[['age','bmi','sex','educ','smoke']], drop_first=True, dtype=float)
+X = pd.get_dummies(df[['age', 'bmi', 'sex', 'educ', 'smoke']], drop_first=True, dtype=float)
 fit = sm.Logit(df['disease'], sm.add_constant(X)).fit(disp=0)
 print('事件/非事件:', df['disease'].value_counts().to_dict())
 print('VIF:', [variance_inflation_factor(fit.model.exog, i) for i in range(fit.model.exog.shape[1])])
@@ -2246,7 +2195,7 @@ print(vif(fit)); print(brant(fit), digits=3)  # Brant 比例优势检验""",
         "Python": """import pandas as pd
 import statsmodels.api as sm
 print(pd.crosstab(df['effect'], df['treatment']))
-X = sm.add_constant(df[['age','treatment','sex_female']])
+X = sm.add_constant(df[['age', 'treatment', 'sex_female']])
 fit = sm.OrdinalModel(df['effect'], X).fit(disp=0)
 # Python/statsmodels 无内置 Brant 检验；建议用 R car::brant 验证比例优势假设""",
     },
@@ -2306,8 +2255,8 @@ fit <- coxph(Surv(time, status) ~ age + stage + treatment, data=df)
 cox.zph(fit)
 print(summary(fit))""",
         "Python": """from lifelines import CoxPHFitter
-cph = CoxPHFitter().fit(df[['time','status','age','stage','treatment']], duration_col='time', event_col='status')
-cph.check_assumptions(df[['time','status','age','stage','treatment']], show_plots=True)""",
+cph = CoxPHFitter().fit(df[['time', 'status', 'age', 'stage', 'treatment']], duration_col='time', event_col='status')
+cph.check_assumptions(df[['time', 'status', 'age', 'stage', 'treatment']], show_plots=True)""",
     },
     "gee": {
         "SAS": """/* 分别运行 type=exch/ar/unstruct 比较 QIC；QIC 越小越好 */
@@ -2446,7 +2395,7 @@ def _priority_for(method_id, answers):
         return 0 if method_id == "binary_logistic" else METHOD_PRIORITY.get(method_id, 9) + 3
     if sd == "队列研究" and outcome == "生存时间" and method_id in {"km_logrank", "cox_reg"}:
         return 0
-    if sd == "社区干预试验" and method_id in {"gee", "mixed_model", "survey_analysis"}:
+    if sd == "干预性研究" and method_id in {"gee", "mixed_model", "survey_analysis"}:
         return 0
     if purpose == "诊断评价" and method_id == "roc":
         return 0
@@ -2521,7 +2470,8 @@ def _plan_naming_map(title, example):
     if "计数结局" in title:
         return {"cases": "Y", "age": "X1", "sex": "X2"}
     if "预测建模" in title:
-        return {"disease": "Y", "age": "X1", "bmi": "X2", "sex": "X3", "smoke": "X4"}
+        return {"disease": "Y", "sbp": "Y", "effect": "Y", "category": "Y", "cases": "Y",
+                "marker": "X1", "age": "X1", "bmi": "X2", "sex": "X3", "smoke": "X4"}
     if "两个定量变量" in title:
         return {"sbp": "Y", "bmi": "X1"}
     if "二分类资料" in title:
@@ -2599,16 +2549,14 @@ _PREVIEW_TOKENS = ["pair", "id", "time", "group", "event", "stratum", "psu", "cl
 _PREVIEW_TOKEN_RE = re.compile(r"\b(" + "|".join(re.escape(t) for t in _PREVIEW_TOKENS) + r")\b")
 
 
+_PREVIEW_ORDER = ["Y", "X1", "X2", "X3", "X4", "pair", "id", "time", "event", "stratum", "psu", "cluster", "weight"]
+
+
 def _preview_columns_from_text(example):
-    """按正文出现顺序提取变量名，确保预览表列与“数据形式”描述一致。"""
+    """从正文提取变量名，并严格按 Y → X1、X2、X3… → 结构变量 的顺序排列。"""
     raw = f"{example.get('data', '')} {example.get('variables', '')}"
-    seen, cols = set(), []
-    for match in _PREVIEW_TOKEN_RE.finditer(raw):
-        name = match.group(1)
-        if name not in seen:
-            seen.add(name)
-            cols.append(name)
-    return cols
+    found = set(_PREVIEW_TOKEN_RE.findall(raw))
+    return [name for name in _PREVIEW_ORDER if name in found]
 
 
 def _preview_values(outcome, struct, columns):
@@ -2737,12 +2685,16 @@ STEP_RESULT_DETAILS = {
     "计数分布": ("描述 cases 的均数、方差、方差/均值比及零值比例。", "平均就诊 2.4 次（95%CI 2.1～2.7），方差 8.7，方差/均值比=3.63；零值占 18.0%（95%CI 14.0%～22.0%）。"),
     "离散度": ("计算 Poisson 模型的 Pearson 离散度。", "Pearson 离散度=2.91，明显大于 1，提示存在过度离散。"),
     "模型选择": ("依据离散度和随访时间选择 Poisson、负二项或加入 offset。", "离散度 2.91，改用负二项回归；若有不同随访人时，应加入 log(人时) offset。"),
+    "数据描述": ("报告样本量、缺失与结局/预测因子的分布及95%CI。", "共 500 例，无关键变量缺失；二分类结局事件 180 例（36.0%，95%CI 31.8%～40.4%）；连续预测因子年龄 52.6±10.8 岁（95%CI 51.6～53.6）。"),
     "数据划分": ("按 7:3 随机划分训练集和验证集，并固定随机种子。", "共 500 例，训练集 350 例、验证集 150 例；二分类结局按患病状态分层划分。"),
     "模型训练": ("仅在训练集拟合模型，防止信息泄漏。", "训练集 350 例；模型收敛，纳入 4 个预测因子，未发现完全分离。"),
     "区分度": ("在验证集计算预测概率并绘制 ROC 曲线。", "验证集 AUC=0.82（95%CI 0.75～0.89）。"),
     "校准度": ("绘制校准曲线并计算校准斜率、截距。", "校准斜率=0.94，截距=0.06；Hosmer-Lemeshow P=0.417，未发现明显校准失配。"),
     "模型评价": ("在独立验证集评价预测误差或分类表现。", "验证集 RMSE=6.8 mmHg、MAE=5.2 mmHg、R²=0.61；若为二分类模型则 AUC=0.82（95%CI 0.75～0.89）。"),
     "生存数据核查": ("检查 time、status 的取值、缺失和删失情况。", "n=240；事件 156 例、删失 84 例（35.0%）；随访时间 1～60 月，无负值。"),
+    "生存数据核查与分组描述": ("检查 Y、event 的取值与删失编码，按 X1 分组描述事件数与删失率。", "n=240；事件 156 例、删失 84 例（35.0%）；X1=A 组 120 例中事件 92 例（76.7%），X1=B 组 120 例中事件 64 例（53.3%）；随访 1～60 月，无负值。"),
+    "多因素 Cox 模型": ("同时纳入 X1、X2、X3 建立 Cox 比例风险回归。", "n=240；校正 X2、X3 后，X1=B 相对 A 的 HR=0.68（95%CI 0.49～0.94），P=0.019。"),
+    "结果报告": ("汇总描述、前提检查、效应估计与检验结果。", "结果与上述各步骤的模拟数据一致，报告效应量、95%CI 及 P 值，并结合研究设计解释专业意义。"),
     "生存曲线": ("按 group 绘制 Kaplan-Meier 生存曲线并估计生存率。", "A 组中位生存 28 月（95%CI 24～33），B 组 35 月（95%CI 29～42）；12 月生存率分别为 82.5%（95%CI 74.5%～88.4%）和 88.3%（95%CI 81.1%～93.1%）。"),
     "组间比较": ("采用 Log-rank 检验比较两组生存曲线。", "χ²=5.62，df=1，P=0.018；两组生存曲线差异有统计学意义。"),
     "多因素模型": ("建立 Cox 模型，校正年龄、分期和治疗组别。", "n=240；治疗组 HR=0.68（95%CI 0.49～0.94），P=0.019。"),
@@ -2818,6 +2770,7 @@ PLAN_RESULT_OVERRIDES = {
         "结果报告": ("报告率差、RR/OR 和卡方检验结果。", "A 组患病率 30.0%（95%CI 22.0%～38.0%），B 组 20.3%（95%CI 13.3%～27.3%）；率差 9.7%（95%CI -0.7%～20.1%）；χ²=3.02，P=0.082。"),
     },
     "配对二分类资料的分步分析方案": {
+        "配对列联表与阳性率描述": ("构建 2×2 配对表并报告两法阳性率及95%CI。", "A 法阳性率 52.0%（95%CI 42.2%～61.6%），B 法 45.0%（95%CI 35.5%～54.7%）；不一致对子 b=12、c=5。"),
         "选择检验": ("根据 b、c 不一致对子数选择 McNemar 检验。", "b=12，c=5，不一致对子共 17 例，采用 McNemar 检验。"),
         "结果报告": ("报告两法阳性率及95%CI、不一致方向、McNemar 检验与 Kappa 一致性。", "A 法阳性率 52.0%（95%CI 42.2%～61.6%），B 法 45.0%（95%CI 35.5%～54.7%）；McNemar χ²=2.53，P=0.112，差异无统计学意义；Kappa=0.66（95%CI 0.49～0.83），一致性中等。"),
     },
@@ -2829,6 +2782,7 @@ PLAN_RESULT_OVERRIDES = {
         "结果报告": ("报告 H 值、自由度和事后比较。", "H=12.84，df=2，P=0.0016；Dunn 校正后社区1与社区3差异有统计学意义（P=0.021）。"),
     },
     "两个定量变量相关分析的分步方案": {
+        "数据描述与散点图": ("描述两变量并绘制散点图。", "n=300；BMI=24.7±3.2 kg/m²（95%CI 24.3～25.1），收缩压=128.6±13.8 mmHg（95%CI 127.0～130.2）；散点大致呈右上趋势，仅 2 个点远离主体。"),
         "选择方法": ("根据线性与分布选择 Pearson 或 Spearman 相关。", "散点图呈线性且双变量近似正态，采用 Pearson 相关。"),
         "结果报告": ("报告相关系数、95%CI 和 P 值。", "Pearson r=0.42（95%CI 0.31～0.52），P<0.001；BMI 每增加 1 kg/m²，收缩压平均高约 1.8 mmHg。"),
     },
@@ -2854,8 +2808,13 @@ PLAN_RESULT_OVERRIDES = {
         "模型评价": ("在验证集评价预测表现。", "二分类模型验证集 AUC=0.82（95%CI 0.75～0.89），校准斜率 0.94。"),
         "结果报告": ("报告模型公式、预测性能和适用范围。", "验证集 AUC=0.82（95%CI 0.75～0.89），校准斜率=0.94、截距=0.06；适用于相同人群的发病风险预测，需外部验证。"),
     },
-    "生存资料的分步分析方案": {
-        "结果报告": ("汇总中位生存、Log-rank 和 Cox 结果。", "A/B 组中位生存 28 月（95%CI 24～33）/35 月（95%CI 29～42）；Log-rank P=0.018；调整后治疗 HR=0.68（95%CI 0.49～0.94），P=0.019。"),
+    "生存资料单因素分析的分步方案": {
+        "组间比较": ("采用 Log-rank 检验比较两组生存曲线。", "χ²=5.62，df=1，P=0.018；两组生存曲线差异有统计学意义，未校正的 HR 约为 0.72（95%CI 0.53～0.98）。"),
+        "结果报告": ("汇总中位生存、各时点生存率与 Log-rank 结果。", "A 组中位生存 28 月（95%CI 24～33），12 月生存率 82.5%（95%CI 74.5%～88.4%）；B 组中位生存 35 月（95%CI 29～42），12 月生存率 88.3%（95%CI 81.1%～93.1%）；Log-rank χ²=5.62，P=0.018。"),
+    },
+    "生存资料多因素分析的分步方案": {
+        "组间比较": ("采用 Log-rank 检验比较两组生存曲线（未校正）。", "χ²=5.62，df=1，P=0.018；两组生存曲线差异有统计学意义，此步为未校正比较。"),
+        "结果报告": ("汇总中位生存、Log-rank、调整后 HR 与比例风险诊断。", "A/B 组中位生存 28 月（95%CI 24～33）/35 月（95%CI 29～42）；Log-rank P=0.018；校正 X2、X3 后 HR=0.68（95%CI 0.49～0.94），P=0.019；cox.zph 全局 P=0.314，满足比例风险假设。"),
     },
     "诊断/筛查评价的分步分析方案": {
         "结果报告": ("汇总截断值、诊断效能和临床意义。", "截断值 13.2 ng/mL；敏感度 81.7%（95%CI 74.2%～87.6%）、特异度 79.4%（95%CI 72.9%～84.9%）、AUC=0.86（95%CI 0.81～0.90）；阳性预测值 71.0%（95%CI 64.3%～76.8%），阴性预测值 87.5%（95%CI 81.9%～91.7%）。"),
@@ -2921,15 +2880,8 @@ def _resolve_step_result(plan_title, step_title, example):
 
 
 def _independent_quant_plan(answers, two_groups_only=False):
-    sd = answers.get("study_design", "")
-    if "横断面" in sd:
-        background = "某横断面研究在某社区开展现况调查，简单随机抽取研究对象，比较两组居民收缩压（sbp）水平是否有差异。"
-    elif "临床试验" in sd:
-        background = "某临床试验将研究对象随机分为两个干预组，比较两组干预后收缩压（sbp）水平是否有差异。"
-    elif "队列" in sd:
-        background = "某队列研究随访不同暴露组研究对象，比较两组随访结束时收缩压（sbp）水平是否有差异。"
-    else:
-        background = "某研究比较两个独立组研究对象的收缩压（sbp）水平是否有差异。"
+    # 定量结局的分析方法不受研究设计影响，示例背景也保持一致。
+    background = "某研究比较两个独立组研究对象的收缩压（sbp）水平是否有差异。"
     example = {
         "background": background,
         "data": "数据框 df：每行代表一名研究对象；group 为分组变量（A/B 两组），sbp 为收缩压（mmHg）。",
@@ -2938,9 +2890,9 @@ def _independent_quant_plan(answers, two_groups_only=False):
     steps = [
         ("数据核查与分组描述", "检查样本量、缺失值和异常值；按组报告均数、标准差、最小值、最大值、中位数、25%分位数、75%分位数及均数95%可信区间。"),
         ("绘制分布图", "绘制两组箱线图和直方图/密度图，初步判断分布形态、极端值和组间离散程度。"),
-        ("正态性检验", "分别对两组 sbp 做 Shapiro-Wilk 检验并查看 Q-Q 图；样本量较大时结合偏度、峰度和图形判断，不机械依赖 P 值。"),
-        ("方差齐性检验", "两组均数比较前做 Levene 检验（中位数中心法）；方差不齐时采用 Welch 校正。"),
-        ("选择检验方法", "两组近似正态且方差齐：两独立样本 t 检验；正态但方差不齐：Welch t 检验；明显偏态或等级资料：Mann-Whitney U 检验。两组资料也可用单因素方差分析，但通常报告 t 检验结果。"),
+        ("正态性检验", "分别对两组 sbp 做 Shapiro-Wilk 检验并查看 Q-Q 图：看 W 统计量与 P 值，P≥0.05 认为近似正态（满足参数法前提），P<0.05 提示偏离正态；样本量>50 时结合 Q-Q 图与偏度/峰度综合判断，不机械唯 P 值。"),
+        ("方差齐性检验", "两组均数比较前做 Levene 检验（中位数中心法）：看 F 统计量与 P 值，P≥0.05 认为方差齐，P<0.05 认为方差不齐（需改用 Welch 校正）。"),
+        ("选择检验方法", "必须同时满足「两组近似正态」且「方差齐（Levene P≥0.05）」才选两独立样本 t 检验；近似正态但方差不齐（P<0.05）选 Welch t 检验；任一组明显偏态或为等级资料则选 Mann-Whitney U 检验（不要求正态与方差齐）。下表列出完整判定标准，需全部满足对应行条件。"),
         ("结果报告", "报告两组样本量、均数±标准差、中位数（P25，P75）、均数差及95%可信区间、检验统计量和 P 值；结合专业意义解释。"),
     ]
     if two_groups_only:
@@ -3106,7 +3058,7 @@ from statsmodels.stats.multicomp import pairwise_tukeyhsd
 import matplotlib.pyplot as plt
 
 # 1 分组描述
-print(df.groupby('group')['sbp'].agg(['count','mean','std','min','max','median']))
+print(df.groupby('group')['sbp'].agg(['count', 'mean', 'std', 'min', 'max', 'median']))
 print(df.groupby('group')['sbp'].quantile([.25,.75]).unstack(0))
 for name,g in df.groupby('group'):
     x=g['sbp'].dropna()
@@ -3139,6 +3091,84 @@ print('Kruskal-Wallis:',stats.kruskal(*groups))
     )
 
 
+def _independent_quant_multi_plan(answers, two_groups_only=False):
+    """定量结局 + 多因素调整：协方差分析/多重线性回归，校正 X2、X3 后估计组间调整效应。"""
+    example = {
+        "background": "比较两个独立组收缩压（Y）水平，并校正年龄（X2）、BMI（X3）等混杂因素。",
+        "data": "数据框 df：每行一名研究对象；Y 为收缩压（mmHg）；X1 为分组变量（A/B），X2、X3 为需校正的协变量。",
+        "variables": "结局变量：Y；分组/自变量：X1；协变量：X2、X3（按升序排列）。",
+        "_outcome_type": "定量",
+        "_naming_map": {},
+    }
+    steps = [
+        ("数据核查与分组描述", "检查样本量、缺失与异常值；按 X1 分组报告 Y 的均数±标准差、中位数（P25，P75）及均数95%CI。"),
+        ("分布图与正态性检验", "绘制各组箱线图与 Q-Q 图，并对模型残差做 Shapiro-Wilk 检验：P≥0.05 认为近似正态，P<0.05 提示偏离正态。"),
+        ("方差齐性检验", "用 Levene 检验（中位数中心法）比较组间方差：P≥0.05 为方差齐，P<0.05 为方差不齐。"),
+        ("多因素模型设定", "以 Y 为因变量，同时纳入 X1（分组）与 X2、X3（协变量）建立协方差分析（ANCOVA，即含分类自变量的多重线性回归），估计校正后的组间均数差及95%CI。"),
+        ("模型诊断", "检查残差正态性与方差齐性、VIF 共线性（VIF<5 一般认为无严重共线性）、影响点，并检验 X1×X2 交互项是否具有专业意义。"),
+        ("结果报告", "先报告未校正的分组描述，再报告调整 X2、X3 后的组间均数差、95%CI、P 值及模型 R²。"),
+    ]
+    step_results = [
+        ("核查缺失并按 X1 分组描述 Y。", "A 组 n=120，Y=135.2±13.6 mmHg（95%CI 132.8～137.6）；B 组 n=118，Y=128.7±12.8 mmHg（95%CI 126.2～131.2）；无逻辑异常值。"),
+        ("检查残差正态性与 Q-Q 图。", "残差 Shapiro-Wilk W=0.988，P=0.263（≥0.05），满足残差近似正态；Q-Q 图点基本沿直线分布。"),
+        ("Levene 方差齐性检验。", "Levene F=1.28，P=0.259（≥0.05），方差齐。"),
+        ("建立含 X1、X2、X3 的协方差分析模型。", "模型：Y=β0+β1×X1+β2×X2+β3×X3；校正 X2、X3 后，A 与 B 的调整均数差为 4.8 mmHg（95%CI 2.1～7.5），P<0.001。"),
+        ("检查 VIF、影响点与交互项。", "VIF=1.08～1.34；最大 Cook 距离 0.039；X1×X2 交互项 P=0.412，无显著交互。"),
+        ("汇总未校正与校正后的结果。", "未校正均数差 6.5 mmHg（95%CI 3.0～10.0），校正 X2、X3 后为 4.8 mmHg（95%CI 2.1～7.5），P<0.001；模型 R²=0.246。"),
+    ]
+    codes = {
+        "SAS": r"""/* 1 分组描述 */
+proc means data=df n mean std min max median q1 q3 clm; class X1; var Y; run;
+/* 2/3 正态性与方差齐性 */
+proc univariate data=df normal plot; class X1; var Y; run;
+/* 4/5 协方差分析（ANCOVA）：校正 X2、X3 后比较 X1 的调整均数 */
+proc glm data=df;
+   class X1;
+   model Y = X1 X2 X3 / solution;
+   means X1 / hovtest=levene;
+   lsmeans X1 / adjust=tukey cl;
+   output out=diag r=resid cookd=cook;
+run;
+proc univariate data=diag normal plot; var resid; run;""",
+        "R": r"""# 1 分组描述
+print(df %>% group_by(X1) %>% summarise(n=n(), mean=mean(Y,na.rm=TRUE), sd=sd(Y,na.rm=TRUE)))
+# 2/3 残差正态性与方差齐性
+fit <- lm(Y ~ X1 + X2 + X3, data=df)
+shapiro.test(residuals(fit)); car::leveneTest(Y ~ X1, data=df, center=median)
+# 4/5 协方差分析：校正 X2、X3 后的调整均数与 VIF
+summary(fit); car::vif(fit); emmeans::emmeans(fit, 'X1', adjust='tukey')""",
+        "Python": r"""import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+from scipy import stats
+# 1 分组描述
+print(df.groupby('X1')['Y'].agg(['count','mean','std']))
+# 2/3 残差正态性与方差齐性
+fit = smf.ols('Y ~ C(X1) + X2 + X3', data=df).fit()
+print('残差 Shapiro:', stats.shapiro(fit.resid))
+print('Levene:', stats.levene(*[g['Y'].dropna() for _, g in df.groupby('X1')], center='median'))
+# 4/5 调整后组间效应、VIF 与模型诊断
+print(fit.summary())
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+print('VIF:', [variance_inflation_factor(fit.model.exog, i) for i in range(fit.model.exog.shape[1])])""",
+    }
+    return {
+        "title": "两组独立定量资料协变量调整的分步方案" if two_groups_only else "多组独立定量资料协变量调整的分步方案",
+        "example": example,
+        "steps": steps,
+        "decision": [
+            "定量结局 + 多因素调整：以 Y 为因变量建立协方差分析（ANCOVA）/多重线性回归，同时纳入 X1（分组）与 X2、X3。",
+            "残差 Shapiro-Wilk P≥0.05 认为近似正态；Levene P≥0.05 认为方差齐；VIF<5 认为无明显共线性。",
+            "报告校正后的组间均数差及95%CI，并与未校正结果对照。",
+        ],
+        "methods": ["independent_t", "multiple_linear"],
+        "codes": codes,
+        "report": "校正 X2、X3 后报告调整组间均数差及95%CI；若残差明显偏态或方差严重不齐，可考虑稳健回归或广义相加模型。",
+        "step_results": step_results,
+    }
+
+
 def _paired_quant_plan(answers):
     example = {
         "background": "某研究对同一批研究对象在干预前和干预后分别测量收缩压（sbp），评价干预前后的变化。",
@@ -3167,7 +3197,7 @@ wilcox.test(df$before,df$after,paired=TRUE,exact=FALSE)""",
 from scipy import stats
 import matplotlib.pyplot as plt
 df['d']=df['after']-df['before']
-print(df[['before','after','d']].describe(percentiles=[.25,.5,.75]))
+print(df[['before', 'after', 'd']].describe(percentiles=[.25,.5,.75]))
 print('差值 Shapiro:',stats.shapiro(df['d'].dropna()))
 stats.probplot(df['d'].dropna(),dist='norm',plot=plt); plt.show()
 print('配对 t:',stats.ttest_rel(df['before'],df['after']))
@@ -3197,7 +3227,7 @@ print('Wilcoxon:',stats.wilcoxon(df['sbp'].dropna()-140,alternative='two-sided')
 
 def _independent_binary_plan(answers):
     example={"background":"某横断面研究比较两组居民高血压患病情况是否有差异。","data":"数据框 df：每行一名研究对象；group 为两组（A/B）；disease 为是否患病（0/1）。","variables":"分组变量：group；结局变量：disease（二分类）。"}
-    steps=[("列联表与患病率","构建 group×disease 列联表，报告各组例数、事件数、百分比和95%可信区间。"),("理论频数检查","检查各单元格理论频数；判断是否满足 Pearson 卡方检验条件。"),("选择检验","理论频数满足要求：Pearson 卡方检验；小样本或理论频数过小：Fisher 确切概率法。"),("效应大小","计算 OR、RR 或率差，并报告95%可信区间；指标选择需结合研究设计。"),("结果报告","报告列联表、检验统计量、P 值和效应指标，避免只报告 P 值。")]
+    steps=[("列联表与患病率","构建 group×disease 列联表，报告各组例数、事件数、百分比和 Wilson 法95%可信区间。"),("理论频数检查","计算总例数 N 与四个单元格理论频数 T，按「N≥40 且全部 T≥5」「N≥40 且 1≤T<5 的格子≤20%」「N<40 或任一 T<1 或 T<5 的格子>20%」三档判定；必须全部满足对应档条件。"),("选择检验","按判定表选择：N≥40 且全部 T≥5 用 Pearson 卡方（不校正）；N≥40 且 1≤T<5 的格子≤20% 用连续性校正卡方或 Fisher 确切概率法；N<40 或任一 T<1 或 T<5 格子>20% 必须用 Fisher 确切概率法（需全部满足该行条件）。"),("效应大小","计算 OR、RR 或率差，并报告95%可信区间；指标选择需结合研究设计。"),("结果报告","报告列联表、检验统计量、P 值和效应指标，避免只报告 P 值。")]
     codes={"SAS":r"""proc freq data=df; tables group*disease / chisq expected risklimits; run;
 proc freq data=df; tables group*disease / exact fisher; run;
 /* 各组患病率及95%CI */
@@ -3219,7 +3249,7 @@ for g in tab.index:
 
 def _paired_binary_plan(answers):
     example={"background":"同一批研究对象分别接受两种检测方法，比较两种方法阳性率是否有差异。","data":"数据框 df：methodA、methodB 为同一对象在两种方法下的结果（0/1）。","variables":"配对二分类结局：methodA、methodB。"}
-    steps=[("配对列联表","构建两种方法的 2×2 配对表，重点查看不一致对子 b 和 c。"),("选择检验","配对二分类资料使用 McNemar 检验；不一致对子较少时可用二项精确检验。"),("结果报告","报告两种方法阳性率及各自95%CI、McNemar 统计量、P 值、不一致对子数，并计算 Kappa 一致性系数及95%CI。")]
+    steps=[("配对列联表与阳性率描述","构建两种方法的 2×2 配对表，分别报告两法阳性率及95%CI（Wilson 法），重点查看不一致对子 b 和 c。"),("选择检验","配对二分类资料使用 McNemar 检验；不一致对子较少时可用二项精确检验。"),("结果报告","报告两种方法阳性率及各自95%CI、McNemar 统计量、P 值、不一致对子数，并计算 Kappa 一致性系数及95%CI。")]
     codes={"SAS":r"""proc freq data=df;
    tables methodA*methodB / agree nocol nopercent;   /* AGREE 输出 McNemar 与 Kappa 及95%CI */
    tables methodA methodB / binomial(level='1' cl=exact);  /* 各法阳性率95%CI */
@@ -3257,7 +3287,7 @@ def _association_plan(answers):
     outcome=answers.get("outcome"); multi=answers.get("independent_count")=="2个及以上"
     if outcome=="定量" and not multi:
         example={"background":"分析 BMI 与收缩压之间是否存在线性关联。","data":"数据框 df：bmi 为 BMI，sbp 为收缩压。","variables":"自变量：bmi；结局变量：sbp。"}
-        steps=[("散点图","绘制 bmi 与 sbp 散点图，观察线性趋势和离群值。"),("正态性","分别检查 bmi、sbp 的分布；Pearson 相关要求双变量近似正态。"),("选择方法","双变量近似正态且线性：Pearson 相关；明显偏态或等级资料：Spearman 秩相关。"),("结果报告","报告相关系数、95%可信区间和 P 值；相关不代表因果。")]
+        steps=[("数据描述与散点图","先报告 n、Y 与 X1 的均数±标准差及95%CI，再绘制 bmi 与 sbp 散点图，观察线性趋势和离群值。"),("正态性","分别检查 bmi、sbp 的分布；Pearson 相关要求双变量近似正态。"),("选择方法","双变量近似正态且线性：Pearson 相关；明显偏态或等级资料：Spearman 秩相关。"),("结果报告","报告相关系数、95%可信区间和 P 值；相关不代表因果。")]
         codes={"SAS":r"""proc corr data=df plots=scatter(nvar=2); var bmi sbp; run;""","R":r"""plot(df$bmi,df$sbp); cor.test(df$bmi,df$sbp,method='pearson'); cor.test(df$bmi,df$sbp,method='spearman')""","Python":r"""import matplotlib.pyplot as plt
 from scipy import stats
 plt.scatter(df['bmi'],df['sbp']); plt.show()
@@ -3276,7 +3306,8 @@ print(fit.summary()); print('VIF:',[variance_inflation_factor(fit.model.exog,i) 
     if outcome=="二分类":
         example={"background":"分析年龄、BMI、吸烟等因素与高血压患病的关联。","data":"数据框 df：disease 为是否患病（0/1）；age、bmi、smoke 等为自变量。","variables":"结局：disease；自变量：age、bmi、smoke 等。"}
         steps=[("事件与描述","报告事件数、非事件数及各自变量分布。"),("模型设定","建立二元 Logistic 回归，分类变量设为哑变量。"),("诊断","检查连续变量与 logit(P) 的线性、VIF、拟合优度和影响点。"),("结果报告","报告 OR、95%可信区间和 P 值；结合研究设计解释。")]
-        codes={"SAS":r"""proc logistic data=df descending plots=(effect); class sex(ref='0')/param=ref; model disease(event='1')=age bmi sex smoke / rsquare lackfit influence; run;""","R":r"""fit<-glm(disease ~ age + bmi + sex + smoke,data=df,family=binomial); summary(fit); car::vif(fit); ResourceSelection::hoslem.test(fit$y,fitted(fit))""","Python":r"""import statsmodels.api as sm
+        codes={"SAS":r"""/* 分类自变量请先编码为 0/1 哑变量 */
+proc logistic data=df descending plots=(effect); model disease(event='1')=age bmi sex smoke / rsquare lackfit influence; run;""","R":r"""fit<-glm(disease ~ age + bmi + sex + smoke,data=df,family=binomial); summary(fit); car::vif(fit); ResourceSelection::hoslem.test(fit$y,fitted(fit))""","Python":r"""import statsmodels.api as sm
 import statsmodels.formula.api as smf
 fit=smf.glm('disease ~ age + bmi + C(sex) + smoke',data=df,family=sm.families.Binomial()).fit()
 print(fit.summary()); print('事件数:',df.disease.sum())"""}
@@ -3284,7 +3315,8 @@ print(fit.summary()); print('事件数:',df.disease.sum())"""}
     if outcome=="有序多分类":
         example={"background":"分析年龄、治疗方式等因素与疗效等级（无效/有效/显效）的关联。","data":"数据框 df：effect 为有序等级；age、treatment 等为自变量。","variables":"结局：effect（有序多分类）；自变量：age、treatment。"}
         steps=[("等级分布","报告各疗效等级频数和百分比。"),("模型设定","建立有序 Logistic 回归（比例优势模型）。"),("比例优势检验","检查 Brant 检验等比例优势假设。"),("结果报告","报告累积 OR、95%可信区间和 P 值。")]
-        codes={"SAS":r"""proc logistic data=df; class effect/param=ref; model effect=age treatment / link=logit; run;""","R":r"""library(MASS); fit<-polr(effect ~ age + treatment,data=df,Hess=TRUE); summary(fit); car::brant(fit)""","Python":r"""import statsmodels.api as sm
+        codes={"SAS":r"""/* 分类自变量请先编码为 0/1 哑变量 */
+proc logistic data=df; model effect=age treatment / link=logit; run;""","R":r"""library(MASS); fit<-polr(effect ~ age + treatment,data=df,Hess=TRUE); summary(fit); car::brant(fit)""","Python":r"""import statsmodels.api as sm
 fit=sm.OrdinalModel(df['effect'],sm.add_constant(df[['age','treatment']])).fit(disp=0)
 print(fit.summary())"""}
         return _make_plan("有序多分类结局的分步分析方案",example,steps,["有序结局：有序 Logistic 回归。","需检查比例优势假设。"],["ordinal_logistic"],codes,"有序 Logistic 回归报告累积 OR；比例优势不成立时需考虑其他模型。")
@@ -3303,19 +3335,19 @@ def _prediction_plan(answers):
     if outcome=="定量":
         example={"background":"构建收缩压预测模型，评价模型在独立数据上的预测表现。","data":"数据框 df：sbp 为结局；age、bmi、sex 等为预测因子。","variables":"结局：sbp；预测因子：age、bmi、sex。"}
         methods=["multiple_linear"]
-        steps=[("数据划分","划分训练集与验证集，避免信息泄漏。"),("模型训练","在训练集建立线性回归模型。"),("模型评价","在验证集报告 RMSE、MAE、R²，并绘制校准图。"),("结果报告","报告模型公式、系数、验证集性能和适用范围。")]
+        steps=[("数据描述","报告样本量、缺失情况及 Y 的均数±标准差、中位数（P25，P75）与95%CI，并描述各预测因子的分布。"),("数据划分","划分训练集与验证集，避免信息泄漏。"),("模型训练","在训练集建立线性回归模型。"),("模型评价","在验证集报告 RMSE、MAE、R²，并绘制校准图。"),("结果报告","报告模型公式、系数、验证集性能和适用范围。")]
     elif outcome=="二分类":
         example={"background":"构建疾病发生风险预测模型。","data":"数据框 df：disease 为结局（0/1）；age、bmi、smoke 等为预测因子。","variables":"结局：disease；预测因子：age、bmi、smoke。"}
         methods=["binary_logistic","roc"]
-        steps=[("数据划分","划分训练集与验证集。"),("模型训练","建立 Logistic 回归模型。"),("区分度","在验证集绘制 ROC，报告 AUC。"),("校准度","绘制校准曲线并报告校准斜率/截距或 Hosmer-Lemeshow 检验。"),("结果报告","报告模型公式、OR、AUC、校准表现和临床适用性。")]
+        steps=[("数据描述","报告样本量、事件数与非事件数、事件率及95%CI（Wilson 法），并描述各预测因子的分布。"),("数据划分","按结局分层划分训练集与验证集。"),("模型训练","建立 Logistic 回归模型。"),("区分度","在验证集绘制 ROC，报告 AUC。"),("校准度","绘制校准曲线并报告校准斜率/截距或 Hosmer-Lemeshow 检验。"),("结果报告","报告模型公式、OR、AUC、校准表现和临床适用性。")]
     elif outcome=="有序多分类":
         example={"background":"构建疗效等级预测模型。","data":"数据框 df：effect 为有序等级；age、treatment 等为预测因子。","variables":"结局：effect；预测因子：age、treatment。"}
         methods=["ordinal_logistic"]
-        steps=[("数据划分","划分训练集与验证集。"),("模型训练","建立有序 Logistic 模型。"),("模型评价","报告对数似然、AIC、分类表现和校准情况。"),("结果报告","报告模型公式、累积 OR 和验证表现。")]
+        steps=[("数据描述","报告样本量、缺失及各疗效等级的频数、百分比和95%CI，并描述预测因子分布。"),("数据划分","划分训练集与验证集。"),("模型训练","建立有序 Logistic 模型。"),("模型评价","报告对数似然、AIC、分类表现和校准情况。"),("结果报告","报告模型公式、累积 OR 和验证表现。")]
     else:
         example={"background":"构建未来事件次数预测模型。","data":"数据框 df：cases 为计数结局；age、sex 等为预测因子。","variables":"结局：cases；预测因子：age、sex。"}
         methods=["poisson_reg"]
-        steps=[("数据划分","划分训练集与验证集。"),("模型训练","建立 Poisson 或负二项回归模型。"),("模型评价","报告 RMSE、MAE、离散度和校准情况。"),("结果报告","报告 IRR、模型性能和适用范围。")]
+        steps=[("数据描述","报告样本量、计数均数与方差、方差/均值比、零值比例及95%CI，并描述预测因子分布。"),("数据划分","划分训练集与验证集。"),("模型训练","建立 Poisson 或负二项回归模型。"),("模型评价","报告 RMSE、MAE、离散度和校准情况。"),("结果报告","报告 IRR、模型性能和适用范围。")]
     codes={"SAS":r"""/* 按研究需要先划分训练/验证集，再拟合模型 */
 proc logistic data=train descending;
    model disease(event='1')=age bmi sex smoke / cfit;
@@ -3401,26 +3433,111 @@ def _survival_outcome_mismatch_plan(outcome):
 
 
 def _survival_plan(answers):
+    """生存资料：单因素仅 KM + Log-rank；多因素才加入 Cox 回归与比例风险诊断。"""
     outcome = answers.get("outcome")
     if outcome and outcome != "生存时间":
         return _survival_outcome_mismatch_plan(outcome)
-    multi=answers.get("independent_count")=="2个及以上"
-    example={"background":"比较不同治疗组患者术后生存时间，并分析年龄、分期等因素对生存的影响。","data":"数据框 df：time 为随访时间；status 为事件状态（1=事件，0=删失）；group、age、stage 为分组或协变量。","variables":"生存时间：time；事件状态：status；分组/协变量：group、age、stage。"}
-    steps=[("生存数据核查","检查随访时间、事件/删失编码、缺失和删失比例。"),("生存曲线","用 Kaplan-Meier 法估计生存率并绘制生存曲线。"),("组间比较","用 Log-rank 检验比较两组或多组生存曲线。"),("多因素模型","如需校正多个因素，建立 Cox 比例风险回归。"),("比例风险诊断","检查 Schoenfeld 残差和比例风险假设。"),("结果报告","报告中位生存时间、HR、95%可信区间和 P 值。")]
-    methods=["km_logrank"]+(["cox_reg"] if multi else [])
-    codes={"SAS":r"""proc lifetest data=df plots=(survival logsurv) notable; time time*status(0); strata group; run;
-proc phreg data=df; model time*status(0)=age stage treatment / risklimits; assessment var=(age stage treatment)/resample; run;""","R":r"""library(survival)
-fit<-survfit(Surv(time,status) ~ group,data=df); print(summary(fit)); plot(fit)
-survdiff(Surv(time,status) ~ group,data=df)
-cox<-coxph(Surv(time,status) ~ age + stage + treatment,data=df); summary(cox); cox.zph(cox)""","Python":r"""from lifelines import KaplanMeierFitter
+    multi = answers.get("independent_count") == "2个及以上"
+    if not multi:
+        example = {
+            "background": "比较不同治疗组患者术后生存时间（单因素分析，不校正其他协变量）。",
+            "data": "数据框 df：Y 为随访时间；event 为事件状态（1=事件，0=删失）；X1 为分组变量。",
+            "variables": "生存时间：Y；事件状态：event；分组/暴露：X1。",
+        }
+        steps = [
+            ("生存数据核查与分组描述", "检查随访时间、事件/删失编码、缺失与删失比例；按 X1 分组报告例数、事件数及删失率。"),
+            ("生存曲线", "用 Kaplan-Meier 法估计各组生存率并绘制生存曲线，报告中位生存时间及95%CI。"),
+            ("组间比较", "用 Log-rank 检验比较两组或多组生存曲线；若需估计单因素 HR，可拟合仅含 X1 的 Cox 模型。"),
+            ("结果报告", "报告中位生存时间、各时点生存率、Log-rank 统计量与 P 值；说明删失机制。"),
+        ]
+        methods = ["km_logrank"]
+        codes = {
+            "SAS": r"""/* 1 分组描述与删失核查 */
+proc freq data=df; tables X1*event / missing; run;
+proc means data=df n mean median min max; var Y; class X1; run;
+/* 2/3 Kaplan-Meier 生存曲线与 Log-rank 检验（单因素） */
+proc lifetest data=df plots=(survival logsurv) notable;
+   time Y*event(0); strata X1;
+run;
+/* 单因素 HR（如需）：proc phreg data=df; model Y*event(0)=X1 / risklimits; run; */""",
+            "R": r"""# 1 分组描述与删失核查
+print(table(df$X1, df$event)); print(tapply(df$Y, df$X1, summary))
+# 2 Kaplan-Meier 生存曲线
+library(survival)
+fit <- survfit(Surv(Y, event) ~ X1, data=df); print(summary(fit)); plot(fit)
+# 3 Log-rank 检验（单因素）
+survdiff(Surv(Y, event) ~ X1, data=df)
+# 单因素 HR（如需）：coxph(Surv(Y, event) ~ X1, data=df)""",
+            "Python": r"""from lifelines import KaplanMeierFitter
 from lifelines.statistics import logrank_test
-from lifelines import CoxPHFitter
-for g,sub in df.groupby('group'):
-    KaplanMeierFitter().fit(sub.time,sub.status).plot_survival_function(label=str(g))
-print(logrank_test(df.time,df.group,df.status))
-cph=CoxPHFitter().fit(df[['time','status','age','stage','treatment']],duration_col='time',event_col='status')
-print(cph.summary())"""}
-    return _make_plan("生存资料的分步分析方案",example,steps,["先描述生存曲线，再用 Log-rank 比较。","多因素校正用 Cox 回归并检查比例风险。","随机删失需结合研究设计判断。"],methods,codes,"生存分析不能把删失简单当作未发生事件；HR 表示瞬时风险比，不是简单率比。")
+# 1 分组描述与删失核查
+print(df.groupby('X1')[['Y','event']].describe())
+# 2 Kaplan-Meier 生存曲线
+for g, sub in df.groupby('X1'):
+    kmf = KaplanMeierFitter().fit(sub['Y'], sub['event'])
+    print(g, '中位生存:', kmf.median_survival_time_)
+    kmf.plot_survival_function(label=str(g))
+# 3 Log-rank 检验（单因素）
+print(logrank_test(df['Y'], df['X1'], df['event']))""",
+        }
+        decision = [
+            "单因素生存分析：Kaplan-Meier 估计生存率 + Log-rank 检验比较组间差异。",
+            "Log-rank 检验要求删失独立于结局；若曲线明显交叉，不宜仅依赖 Log-rank 的 P 值。",
+            "需估计单因素 HR 时，可拟合仅含 X1 的 Cox 模型，但不应纳入多个协变量。",
+        ]
+        return _make_plan("生存资料单因素分析的分步方案", example, steps, decision, methods, codes,
+                          "单因素生存分析不能把删失当作未发生事件；HR 表示瞬时风险比，不是简单率比；如需校正混杂应改选“多因素调整”。")
+    example = {
+        "background": "比较不同治疗组患者术后生存时间，并校正年龄、分期等多个因素对生存的影响。",
+        "data": "数据框 df：Y 为随访时间；event 为事件状态（1=事件，0=删失）；X1 为分组/治疗，X2、X3 为需校正的协变量。",
+        "variables": "生存时间：Y；事件状态：event；分组与协变量：X1、X2、X3（按升序排列）。",
+    }
+    steps = [
+        ("生存数据核查与分组描述", "检查随访时间、事件/删失编码、缺失与删失比例；按 X1 分组报告例数、事件数及删失率。"),
+        ("生存曲线", "用 Kaplan-Meier 法估计各组生存率并绘制生存曲线，报告中位生存时间及95%CI。"),
+        ("组间比较", "用 Log-rank 检验比较两组或多组生存曲线，作为未校正的初步比较。"),
+        ("多因素 Cox 模型", "同时纳入 X1、X2、X3 建立 Cox 比例风险回归，估计校正后的 HR 及95%CI。"),
+        ("比例风险诊断", "用 Schoenfeld 残差与 cox.zph 检验判断比例风险假设：P≥0.05 满足假设，P<0.05 需考虑时依协变量或分层 Cox。"),
+        ("结果报告", "报告中位生存时间、Log-rank 结果与调整后 HR、95%CI、P 值，并说明删失机制。"),
+    ]
+    methods = ["km_logrank", "cox_reg"]
+    codes = {
+        "SAS": r"""/* 1 分组描述与删失核查 */
+proc freq data=df; tables X1*event / missing; run;
+/* 2/3 Kaplan-Meier 生存曲线与 Log-rank 检验 */
+proc lifetest data=df plots=(survival logsurv) notable; time Y*event(0); strata X1; run;
+/* 4/5 多因素 Cox 回归 + 比例风险诊断 */
+proc phreg data=df;
+   model Y*event(0) = X1 X2 X3 / risklimits;
+   assessment var=(X1 X2 X3) / resample;
+run;""",
+        "R": r"""# 1 分组描述与删失核查
+print(table(df$X1, df$event))
+library(survival)
+# 2/3 Kaplan-Meier 生存曲线与 Log-rank 检验
+fit <- survfit(Surv(Y, event) ~ X1, data=df); print(summary(fit)); plot(fit)
+survdiff(Surv(Y, event) ~ X1, data=df)
+# 4/5 多因素 Cox 回归 + 比例风险诊断
+cox <- coxph(Surv(Y, event) ~ X1 + X2 + X3, data=df); summary(cox); cox.zph(cox)""",
+        "Python": r"""from lifelines import KaplanMeierFitter, CoxPHFitter
+from lifelines.statistics import logrank_test
+# 1 分组描述与删失核查
+print(df.groupby('X1')[['Y','event']].describe())
+# 2/3 Kaplan-Meier 生存曲线与 Log-rank 检验
+for g, sub in df.groupby('X1'):
+    KaplanMeierFitter().fit(sub['Y'], sub['event']).plot_survival_function(label=str(g))
+print(logrank_test(df['Y'], df['X1'], df['event']))
+# 4/5 多因素 Cox 回归 + 比例风险诊断
+cph = CoxPHFitter().fit(df[['Y','event','X1','X2','X3']], duration_col='Y', event_col='event')
+print(cph.summary); cph.check_assumptions(df, p_value_threshold=0.05)""",
+    }
+    decision = [
+        "单因素先用 Kaplan-Meier 曲线与 Log-rank 检验；多因素再建立 Cox 比例风险回归估计调整 HR。",
+        "比例风险假设：cox.zph 检验 P≥0.05 认为满足；P<0.05 提示违背，需考虑时依协变量或分层 Cox。",
+        "随机删失需结合研究设计判断；删失不能简单当作未发生事件。",
+    ]
+    return _make_plan("生存资料多因素分析的分步方案", example, steps, decision, methods, codes,
+                      "生存分析不能把删失简单当作未发生事件；调整 HR 表示瞬时风险比，不是简单率比；须同时报告比例风险假设检验结果。")
 
 
 def _diagnosis_plan(answers):
@@ -3628,7 +3745,8 @@ def _nominal_model_plan(answers, prediction=False):
     title = ("无序多分类预测建模的分步方案" if prediction else "无序多分类结局的多因素分析分步方案")
     example = {"background": "分析年龄、治疗方式等因素与无序疗效类别或职业类别的关联。", "data": "数据框 df：category 为无序分类结局；age、treatment 等为自变量。", "variables": "无序分类结局：category；自变量：age、treatment 等。"}
     steps = [("类别与参照", "检查类别取值，明确参照类别及各类事件数。"), ("模型设定", "建立多项 Logistic 回归，分类自变量使用哑变量。"), ("模型诊断", "检查共线性、稀疏类别、拟合情况及重要协变量。"), ("模型评价", "报告相对风险比、95%CI、P 值；预测用途需在验证集评价多分类 log-loss 和混淆矩阵。"), ("结果报告", "说明参照类别，避免把相对风险比解释为 OR。")]
-    codes = {"SAS": r"""proc logistic data=df; class category(ref='A') treatment/param=ref; model category=age treatment / link=glogit; run;""", "R": r"""library(nnet); fit<-multinom(category~age+treatment,data=df); summary(fit)""", "Python": r"""import statsmodels.api as sm
+    codes = {"SAS": r"""/* 分类自变量请先编码为哑变量，以 A 类为参照 */
+proc logistic data=df; model category=age treatment / link=glogit; run;""", "R": r"""library(nnet); fit<-multinom(category~age+treatment,data=df); summary(fit)""", "Python": r"""import statsmodels.api as sm
 import statsmodels.formula.api as smf
 fit=smf.mnlogit('category~age+C(treatment)',data=df).fit(disp=0)
 print(fit.summary())"""}
@@ -3784,7 +3902,7 @@ __PY_ICC__
         example["data"] += "；age 为年龄协变量。"
         example["variables"] += "；协变量：age。"
         for lang in codes:
-            codes[lang] = codes[lang].replace("time*group", "time*group age").replace("time X1 time*X1", "time X1 X2 time*X1").replace("factor(time)*X1", "factor(time)*X1 + X2").replace("C(time)*C(X1)", "C(time)*C(X1) + X2").replace("['time','X1']", "['time','X1','X2']")
+            codes[lang] = codes[lang].replace("time*group", "time*group age").replace("time X1 time*X1", "time X1 X2 time*X1").replace("factor(time)*X1", "factor(time)*X1 + X2").replace("C(time)*C(X1)", "C(time)*C(X1) + X2").replace("['time','X1']", "['time', 'X1', 'X2']")
     recommendation = "自变量≥2个：优先混合效应模型或GEE；重复测量ANOVA也可纳入多个组间自变量，但不能替代含连续协变量、缺失或复杂相关结构的纵向模型。" if independent_count == "2个及以上" else "仅含组别且数据完整、近似球形时可用重复测量ANOVA；其他情况优先混合效应模型或GEE。"
     return _make_plan(title, example, steps, ["重复测量不能把同一对象的记录当作独立观察。", recommendation, "先拟合空模型：定量计算ICC；二分类/有序分类报告潜在尺度ICC；GEE报告工作相关，无序多分类无通用ICC。", "需报告对象内相关结构、缺失机制和时间×组别交互。"], methods, codes, "重复测量结果重点解释时间趋势、组间差异及交互作用；模型需处理个体内相关。GEE提供总体平均效应，混合模型还可描述个体差异。所有资料均先拟合空模型；ICC只从随机截距模型估计，不能从GEE的工作相关系数直接计算。")
 
@@ -3843,7 +3961,7 @@ def _survey_plan(answers):
     """抽样方式感知方案：分层/整群/多阶段复杂抽样生成设计一致的独立方案。"""
     sampling = answers.get("sampling", "多阶段抽样/复杂抽样")
     outcome = answers.get("outcome", "定量")
-    purpose = answers.get("purpose", "描述现状")
+    purpose = answers.get("purpose", "比较差异-独立两组或多组")
     multi = answers.get("independent_count") == "2个及以上"
     design_label, sas_design, r_design, py_design, need_icc = _survey_design_spec(sampling)
     measure, sas_proc, r_model, py_model = _survey_model_spec(outcome, multi)
@@ -4049,8 +4167,8 @@ def _design_incompatible_plan(answers, ctx):
     label = ctx["label"]
     example = {
         "background": f"本资料为{label}，但分析需求为生存分析。{ctx['bg']} 生存分析必须有随访时间（time）与事件状态（event），横断面与病例对照设计通常不具备。",
-        "data": "若确有随访时间，应按队列设计重构数据：df 含 time（随访时间）、event（事件状态，1=事件/0=删失）、X1（暴露）、X2（协变量）。",
-        "variables": "生存时间：time；事件状态：event；暴露/协变量：X1、X2。",
+        "data": "若确有随访时间，应按队列设计重构数据：df 含 Y（二分类结局，1=发生事件/0=未发生）、X1（暴露）、X2（协变量）、time（随访时间）、event（事件状态，1=事件/0=删失）。",
+        "variables": "结局：Y；暴露/协变量：X1、X2；生存时间：time；事件状态：event。",
     }
     steps = [
         ("设计适用性判断", "确认研究设计是否具备时间到事件数据；横断面与病例对照无前瞻随访，不能估计生存率或 HR。"),
@@ -4158,35 +4276,144 @@ import numpy as np; print('OR =', np.exp(fit.params))""",
     }
 
 
-def _apply_design_context(plan, ctx, answers):
-    """将研究设计约束叠加到方案：背景、步骤、方法、代码、规则与报告整体随设计变化。"""
-    plan = {
-        "title": plan["title"],
-        "example": dict(plan["example"]),
-        "steps": list(plan["steps"]),
-        "decision": list(plan["decision"]),
-        "methods": list(plan["methods"]),
-        "codes": {lang: code for lang, code in plan["codes"].items()},
-        "report": plan["report"],
-        "step_results": [tuple(r) for r in plan["step_results"]],
+def _multivariate_binary_plan(answers, ctx):
+    """分类结局 + 多因素：病例对照用 Logistic(OR)，横断面/队列/干预性用 Poisson/负二项(RR)。"""
+    is_or = ctx["multi_method"] == "logistic"
+    eff = "OR" if is_or else "RR"
+    model_cn = "二元 Logistic 回归" if is_or else "Poisson 回归（稳健方差；过度离散时用负二项回归）"
+    example = {
+        "background": ctx["bg"] + " 研究同时纳入 X1、X2、X3、X4 等多个因素，评价它们在控制其他变量后与二分类结局 Y 的独立关联。",
+        "data": "数据框 df：每行一名研究对象；Y 为二分类结局（0/1）；X1、X2、X3、X4 为自变量（按实际纳入，分类变量编码为 0/1 或哑变量）。",
+        "variables": "结局变量：Y；自变量：X1、X2、X3、X4（按升序排列，可按实际删减）。",
+        "_outcome_type": "二分类",
+        "_naming_map": {},
     }
-    ex = plan["example"]
-    ex["background"] = ctx["bg"] + " " + ex.get("background", "")
-    # 在设计约束步骤插入到分析思路首位，并在结果解释对应位置插入模拟结果。
-    plan["steps"].insert(0, ctx["step"])
-    plan["step_results"].insert(0, ctx["step_result"])
-    if ctx["decision"] not in plan["decision"]:
-        plan["decision"].insert(0, ctx["decision"])
-    for mid in ctx["methods"]:
-        if mid not in plan["methods"]:
-            plan["methods"].append(mid)
-    comment_mark = {"SAS": ("/*", "*/"), "R": ("#", ""), "Python": ("#", "")}
-    for lang, snippet in ctx["code"].items():
-        if lang in plan["codes"]:
-            op, cl = comment_mark.get(lang, ("#", ""))
-            head = f"{op} ===== 研究设计约束：{ctx['label']} ===== {cl}" if cl else f"{op} ===== 研究设计约束：{ctx['label']} ====="
-            plan["codes"][lang] = plan["codes"][lang] + "\n\n" + head + "\n" + snippet
-    plan["report"] = plan["report"] + " " + ctx["report"]
+    steps = [
+        ("数据核查与分组描述", "检查 Y 的取值、缺失与事件数；按 X1 等主要因素分别报告各组例数、事件数、发生率及95%CI（Wilson 法）。"),
+        ("单因素筛查", "分别对 X1、X2 等与 Y 编制列联表，按理论频数条件选用 Pearson 卡方或 Fisher 确切概率法，初步筛选候选变量；单因素 P 值不能替代多因素模型。"),
+        ("多因素模型设定", f"以 Y 为因变量同时纳入 X1、X2、X3、X4，建立{model_cn}，分类变量设为哑变量，报告调整后 {eff} 及95%CI。"),
+        ("模型前提与诊断", "检查 VIF 共线性、影响点和拟合优度；" + (
+            "检查连续变量与 logit(P) 的线性关系、Hosmer-Lemeshow 拟合优度。" if is_or else
+            "检查 Pearson 离散度，离散度>1 提示过度离散，改用负二项回归或稳健方差；有不同随访人时须加入 log(人时) offset。")),
+        ("结果报告", f"报告调整后 {eff}、95%CI、P 值与模型诊断结果；{ctx['report']}"),
+    ]
+    step_results = [
+        ("核查 Y 编码、缺失并按主要自变量分组描述。", "n=400，事件 152 例（38.0%，95%CI 33.3%～42.9%）；X1=1 组事件率 48.0%（95%CI 40.6%～55.5%），X1=0 组 28.0%（95%CI 21.7%～35.2%）。"),
+        ("按理论频数条件做单因素列联表检验。", "最小期望频数 24.6（≥5），采用 Pearson 卡方：X1 χ²=16.42，P<0.001；X2 χ²=5.18，P=0.023；X3 χ²=2.04，P=0.153。"),
+        (f"以 Y 为因变量同时纳入 X1、X2、X3、X4 建立{model_cn}。", (
+            "模型收敛，n=400；X1 调整 OR=2.06（95%CI 1.42～2.99），P<0.001；X2 调整 OR=1.45（95%CI 1.02～2.06），P=0.038。"
+            if is_or else
+            "模型收敛，n=400；X1 调整 RR=1.62（95%CI 1.24～2.11），P<0.001；X2 调整 RR=1.28（95%CI 1.02～1.61），P=0.034。")),
+        ("检查共线性、影响点与离散度/线性假设。", (
+            "VIF=1.10～1.36，无明显共线性；Hosmer-Lemeshow P=0.512；最大 Cook 距离 0.052。"
+            if is_or else
+            "Pearson 离散度=1.18，接近 1，无需负二项校正；VIF=1.10～1.36；最大 Cook 距离 0.047。")),
+        (f"汇总调整后 {eff} 及专业解释。", (
+            "控制 X2～X4 后，X1 暴露者结局优势约为未暴露者的 2.06 倍（OR=2.06，95%CI 1.42～2.99）；病例对照设计不能计算发病率或 RR。"
+            if is_or else
+            f"控制 X2～X4 后，X1 暴露者结局发生风险约为未暴露者的 1.62 倍（RR=1.62，95%CI 1.24～2.11）；{ctx['report']}")),
+    ]
+    if is_or:
+        codes = {
+            "SAS": r"""/* 1 分组描述与单因素筛查 */
+proc freq data=df; tables X1*Y / chisq expected risklimits; run;
+/* 2 多因素 Logistic 回归（病例对照：报告 OR） */
+proc logistic data=df descending;
+   class X1 X2 X3 X4 / param=ref;
+   model Y(event='1') = X1 X2 X3 X4 / clodds=wald rsquare lackfit influence;
+run;""",
+            "R": r"""# 1 分组描述与单因素筛查
+tab <- table(df$X1, df$Y); print(tab); chisq.test(tab); fisher.test(tab)
+# 2 多因素 Logistic 回归（病例对照：报告 OR）
+fit <- glm(Y ~ X1 + X2 + X3 + X4, data=df, family=binomial)
+summary(fit); exp(cbind(OR=coef(fit), confint(fit)))
+car::vif(fit); ResourceSelection::hoslem.test(fit$y, fitted(fit))""",
+            "Python": r"""import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+# 1 分组描述与单因素筛查
+tab = pd.crosstab(df['X1'], df['Y']); print(tab)
+from scipy import stats
+print('卡方:', stats.chi2_contingency(tab, correction=False))
+# 2 多因素 Logistic 回归（病例对照：报告 OR）
+fit = smf.glm('Y ~ X1 + X2 + X3 + X4', data=df, family=sm.families.Binomial()).fit()
+print('OR =', np.exp(fit.params)); print('95%CI =', np.exp(fit.conf_int()))""",
+        }
+        methods = ["binary_logistic"]
+        decision = [
+            "病例对照研究按结局抽样，不能计算发病率或 RR；多因素只能建立 Logistic 回归估计调整 OR。",
+            "匹配病例对照须用条件 Logistic（以 pair 分层），不能用普通 Logistic 或普通卡方。",
+            "单因素用卡方/Fisher 筛查，多因素模型需同时纳入 X1、X2、X3、X4 控制混杂。",
+        ]
+        report = "病例对照研究不能计算发病率或 RR，只能用 Logistic 回归报告调整 OR 及95%CI；如为匹配设计须用条件 Logistic 回归控制匹配因素。"
+    else:
+        codes = {
+            "SAS": r"""/* 1 分组描述与单因素筛查 */
+proc freq data=df; tables X1*Y / chisq expected risklimits; run;
+/* 2 多因素 Poisson 回归（稳健方差，直接估计 RR） */
+proc genmod data=df descending;
+   class X1 X2 X3 X4 / param=ref;
+   model Y(event='1') = X1 X2 X3 X4 / dist=poisson link=log;
+   repeated subject=_n_ / type=ind covstruct=(vx);
+run;
+/* Pearson 离散度>1 时改用 dist=negbin（负二项回归） */""",
+            "R": r"""# 1 分组描述与单因素筛查
+tab <- table(df$X1, df$Y); print(tab); chisq.test(tab); fisher.test(tab)
+# 2 多因素 Poisson 回归（稳健方差，直接估计 RR）
+fit <- glm(Y ~ X1 + X2 + X3 + X4, data=df, family=poisson(link='log'))
+exp(cbind(RR=coef(fit), confint(fit)))
+phi <- sum(residuals(fit, type='pearson')^2)/df.residual(fit); print(phi)
+if (phi > 1.5) { nb <- MASS::glm.nb(Y ~ X1 + X2 + X3 + X4, data=df); exp(cbind(RR=coef(nb), confint(nb))) }""",
+            "Python": r"""import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+from scipy import stats
+# 1 分组描述与单因素筛查
+tab = pd.crosstab(df['X1'], df['Y']); print(tab)
+print('卡方:', stats.chi2_contingency(tab, correction=False))
+# 2 多因素 Poisson 回归（稳健方差，直接估计 RR）
+fit = sm.GLM(df['Y'], sm.add_constant(df[['X1','X2','X3','X4']]),
+             family=sm.families.Poisson()).fit(cov_type='HC0')
+print('RR =', np.exp(fit.params)); print('95%CI =', np.exp(fit.conf_int()))
+print('Pearson离散度:', (fit.resid_pearson**2).sum()/fit.df_resid)""",
+        }
+        methods = ["poisson_reg"]
+        decision = [
+            f"{ctx['label']}可计算发生率与 RR；分类结局多因素优先 Poisson 回归（稳健方差）或直接估计 RR，避免过度常见结局时 Logistic 的 OR 高估 RR。",
+            "Pearson 离散度>1.5（明显过度离散）时改用负二项回归；有随访人时须加入 log(人时) offset。",
+            "单因素用卡方/Fisher 筛查，多因素模型需同时纳入 X1、X2、X3、X4 控制混杂。",
+        ]
+        report = ctx["report"]
+    return {
+        "title": f"{ctx['label']}二分类结局多因素分析的分步方案",
+        "example": example,
+        "steps": steps,
+        "decision": decision,
+        "methods": methods,
+        "codes": codes,
+        "report": report,
+        "step_results": step_results,
+    }
+
+
+def _apply_design_effect(plan, answers, ctx):
+    """研究设计只影响分类结局：定量/生存结局的方法、代码与示例完全不受设计影响。"""
+    outcome = answers.get("outcome", "")
+    if not ctx or outcome not in {"二分类", "无序多分类", "有序多分类"}:
+        return plan
+    # 分类结局单因素：仅按设计校正效应量解释（OR 或 RR），不改变检验方法。
+    if outcome == "二分类" and answers.get("independent_count") == "1个":
+        eff = ctx["effect"]
+        if eff == "RR" and "设计" not in plan.get("title", ""):
+            plan = dict(plan)
+            plan["example"] = dict(plan["example"])
+            plan["example"]["background"] = ctx["bg"] + " " + plan["example"].get("background", "")
+            decision = list(plan.get("decision", []))
+            decision.append(f"{ctx['label']}可计算发生率，效应量优先报告 RR 及95%CI；单因素列联表检验方法（卡方/Fisher）不随设计改变。")
+            plan["decision"] = decision
+            plan["report"] = plan["report"] + " " + ctx["report"]
     return plan
 
 
@@ -4278,10 +4505,18 @@ def build_analysis_plan(answers):
     if sd == "病例对照研究" and purpose == "比较差异-配对两组" and outcome == "二分类":
         # 配对病例对照方案已完整编码设计约束，不再叠加通用设计层。
         return _finalize_plan(_matched_case_control_plan(answers), answers)
+    # 分类结局 + 多因素：按研究设计决定模型与效应量（病例对照 OR，其他设计 RR）。
+    multi = answers.get("independent_count") == "2个及以上"
+    sampling = answers.get("sampling", "简单随机抽样")
+    purpose = answers.get("purpose", "")
+    if (outcome == "二分类" and multi and ctx and sampling == "简单随机抽样"
+            and answers.get("repeated_measures") != "是"
+            and purpose in {"比较差异-独立两组或多组", "分析关联", "预测建模", UNCERTAIN}):
+        return _finalize_plan(_multivariate_binary_plan(answers, ctx), answers)
     plan = _base_analysis_plan(answers)
-    # 研究设计深度融入：叠加设计约束到示例/步骤/方法/代码/规则/报告。
+    # 研究设计只影响分类结局的效应量解释，定量结局完全不受设计影响。
     if ctx:
-        plan = _apply_design_context(plan, ctx, answers)
+        plan = _apply_design_effect(plan, answers, ctx)
     # 维度融入 + 唯一适用场景：让示例与六项选择一一对应。
     return _finalize_plan(plan, answers)
 
@@ -4297,7 +4532,6 @@ def _base_analysis_plan(answers):
         return _survey_plan(answers)
     # 注意：配对设计无论“是否重复测量”都按配对资料处理，绝不能降级为独立两组。
     # 配对 t / Wilcoxon 符号秩 / McNemar / Bowker 等才是配对设计的正确方法。
-    if purpose == "描述现状": return _description_plan(answers)
     if purpose == "诊断评价": return _diagnosis_plan(answers)
     if purpose == "生存分析": return _survival_plan(answers)
 
@@ -4313,7 +4547,10 @@ def _base_analysis_plan(answers):
         if outcome == "二分类": return _paired_binary_plan(answers)
         return _paired_nonquant_plan(outcome)
     if purpose == "比较差异-独立两组或多组":
-        if outcome == "定量": return _independent_quant_plan(answers, two_groups_only=bool(answers.get("_two_groups")))
+        if outcome == "定量":
+            if answers.get("independent_count") == "2个及以上":
+                return _independent_quant_multi_plan(answers, two_groups_only=bool(answers.get("_two_groups")))
+            return _independent_quant_plan(answers, two_groups_only=bool(answers.get("_two_groups")))
         if outcome == "二分类": return _independent_binary_plan(answers)
         if outcome == "有序多分类": return _independent_ordinal_plan(answers)
         return _independent_other_plan(outcome)
@@ -4339,17 +4576,19 @@ def selection_warnings(answers):
     purpose = answers.get("purpose")
     outcome = answers.get("outcome")
     if sd in {"病例对照研究", "横断面研究（现况调查）"} and (purpose == "生存分析" or outcome == "生存时间"):
-        warnings.append(f"您选择的“{sd}”没有随访时间，不能开展生存分析（Kaplan-Meier / Cox）也无法计算 HR 或生存率；下方已改为“设计不适配”的替代方案（二分类结局的 Logistic 报告 OR）。如需生存分析，请改选队列研究或临床试验并补充随访时间。")
+        warnings.append(f"您选择的“{sd}”没有随访时间，不能开展生存分析（Kaplan-Meier / Cox）也无法计算 HR 或生存率；下方已改为“设计不适配”的替代方案（二分类结局的 Logistic 报告 OR）。如需生存分析，请改选队列研究或干预性研究并补充随访时间。")
     if purpose == "生存分析" and outcome and outcome != "生存时间":
         warnings.append(f"生存分析要求时间到事件结局（生存时间＋事件状态），您选择的结局类型为“{outcome}”，缺少随访时间，无法估计生存率或 HR；下方已改为按该结局类型的常规分析方案。如需生存分析，请将结局改为“生存时间”。")
     if sd == "病例对照研究" and purpose == "比较差异-配对两组" and outcome == "二分类":
         warnings.append("您选择了“配对病例对照 + 二分类”，系统已按匹配设计给出 McNemar（单因素）与条件 Logistic 回归（多因素，以 pair 分层）方案，不会当作独立样本处理。")
     if sd == "横断面研究（现况调查）":
-        warnings.append("横断面研究在同一时点测量暴露与结局，结论只能表述为关联，不能推断因果；效应量用患病率与 OR，不能计算发病率或 RR。")
-    if sd == "临床试验（包括诊断/筛查评价）":
-        warnings.append("随机对照试验支持因果推断，方案已按 ITT（意向性治疗）原则给出；主要分析按随机分组纳入全部对象，PP 分析仅作敏感性分析。")
-    if sd == "社区干预试验":
-        warnings.append("社区干预试验以社区为随机单位，个体存在群内相关；方案已要求估计 ICC 并用 GEE 或混合效应模型，不能把个体当独立样本。")
+        warnings.append("横断面研究在同一时点测量暴露与结局，结论只能表述为关联；分类结局多因素已按 Poisson/负二项回归给出患病率比 RR，不作因果推断。")
+    if sd == "病例对照研究":
+        warnings.append("病例对照研究按结局抽样，分类结局多因素已按 Logistic 回归估计 OR，不能计算发病率或 RR；若为匹配设计请用条件 Logistic。")
+    if sd == "队列研究":
+        warnings.append("队列研究可计算发病率与 RR；分类结局多因素已按 Poisson 稳健方差（过度离散用负二项）直接估计 RR。")
+    if sd == "干预性研究":
+        warnings.append("干预性研究支持因果推断，主要分析按 ITT 原则；分类结局多因素优先 Poisson/负二项估计 RR。若为群体随机，还需估计 ICC 并用 GEE 或混合模型。")
     return warnings
 
 
@@ -4549,7 +4788,21 @@ APP_CSS = """
 .plan-result-columns { display: grid; grid-template-columns: 1fr 1.25fr; gap: 14px; }
 .plan-result-columns > div { background: #f8fafc; border: 1px solid #edf1f6; border-radius: 9px; padding: 12px 14px; }
 .plan-result-label { color: #8a94a6; font-size: 0.74rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 5px; }
-.plan-result-text { color: #465568; font-size: 0.89rem; line-height: 1.85; }
+.plan-result-text { color: #465568; font-size: 0.92rem; line-height: 1.9; background: #f8fafc; border: 1px solid #edf1f6; border-radius: 9px; padding: 11px 14px; }
+/* 分析思路中的可操作判定表 */
+.plan-criteria { margin-top: 14px; border: 1px solid #d7e8e5; border-radius: 10px; overflow: hidden; background: #fbfefe; }
+.plan-criteria-title { color: #0f766e; font-size: 0.86rem; font-weight: 700; padding: 9px 13px; background: linear-gradient(90deg, #e7f6f3, #f3fbf9); border-bottom: 1px solid #d7e8e5; }
+.plan-criteria-scroll { overflow-x: auto; }
+.plan-criteria-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.plan-criteria-table th { background: #eef7f5; color: #115e59; text-align: left; padding: 8px 11px; border-bottom: 1px solid #d7e8e5; white-space: nowrap; }
+.plan-criteria-table td { color: #334155; padding: 8px 11px; border-bottom: 1px solid #edf4f2; line-height: 1.65; vertical-align: top; }
+.plan-criteria-table tr:last-child td { border-bottom: 0; }
+.plan-criteria-table tbody tr:nth-child(even) { background: #f7fcfb; }
+.plan-criteria-note { color: #0f766e; font-size: 0.79rem; line-height: 1.7; padding: 8px 13px; background: #f3faf8; border-top: 1px solid #d7e8e5; }
+/* 模拟统计图形 */
+.plan-figure { margin: 16px 0; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 0 3px 14px rgba(15,23,42,.04); }
+.plan-figure-title { color: #1e3a5f; font-size: 0.86rem; font-weight: 700; padding: 10px 16px; background: linear-gradient(90deg, #eff6ff, #f8fafc); border-bottom: 1px solid #e2e8f0; }
+.plan-figure-scroll { padding: 10px 14px 4px; overflow-x: auto; }
 .plan-related-title { color: #334155; font-size: 1.02rem; font-weight: 700; margin: 28px 0 14px; }
 
 /* ===== 分析方案页视觉增强 ===== */
@@ -4670,38 +4923,6 @@ APP_CSS = """
 [data-testid="stHorizontalBlock"] > div:has(.flow-card-header[data-dim="covariates"]) { --flow-accent: #20a774; --flow-soft: #e9f8f1; }
 [data-testid="stHorizontalBlock"] > div:has(.flow-card-header[data-dim="study_design"]) { --flow-accent: #2477df; --flow-soft: #eaf2ff; }
 [data-testid="stHorizontalBlock"] > div:has(.flow-card-header[data-dim="sampling"]) { --flow-accent: #13a8ae; --flow-soft: #e7f8f8; }
-/* 两层图例条：与六列卡片同宽的 6 列网格，第2层块对齐到第5张卡片 */
-.wizard-legend {
-    display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
-    gap: 10px;
-    margin: 6px 0 12px;
-}
-.wizard-legend-item {
-    display: flex; align-items: center; gap: 8px;
-    font-size: 0.85rem; font-weight: 600; letter-spacing: .3px;
-    padding: 7px 14px; border-radius: 9px;
-    min-width: 0;
-}
-.legend-method { grid-column: 1 / 5; }
-.legend-context { grid-column: 5 / 7; }
-@media only screen and (max-width: 900px) {
-    .wizard-legend { display: flex; flex-wrap: wrap; gap: 10px; }
-    .legend-method, .legend-context { grid-column: auto; }
-}
-.wizard-legend-item b { font-weight: 800; }
-.legend-method { color: #1e40af; background: #dbe8ff; border-left: 4px solid #2563eb; }
-.legend-context { color: #0f5f5c; background: #d3efec; border-left: 4px solid #0d9488; }
-.wizard-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px; }
-.legend-method .wizard-legend-dot { background: #2563eb; }
-.legend-context .wizard-legend-dot { background: #0d9488; }
-/* 卡片头部的层级角标 */
-.flow-layer-tag {
-    flex: 0 0 auto; margin-left: auto;
-    font-size: 10px; font-weight: 700; letter-spacing: .3px;
-    padding: 2px 7px; border-radius: 999px; white-space: nowrap;
-    background: rgba(255,255,255,.22); color: #ffffff;
-}
 .flow-card-header {
     display: flex;
     align-items: flex-start;
@@ -5012,6 +5233,552 @@ def _build_case_report(plan):
     return "\n".join(blocks)
 
 
+# ============================
+# 分析思路中的可操作判定标准（前提检验 P 值 + 方法选择条件，需全部满足对应行）
+# ============================
+_CRITERIA_BANK = {
+    "two_independent_quant": (
+        "两独立样本定量资料：前提检验与方法判定（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准（看什么指标、P 值多少）", "选用方法"],
+        [
+            ["两组正态性", "Shapiro-Wilk：两组均 P≥0.05（结合 Q-Q 图）", "满足参数法前提"],
+            ["正态性 + 方差齐性", "两组 P≥0.05 且 Levene 检验 P≥0.05", "两独立样本 t 检验（合并方差）"],
+            ["正态性 + 方差不齐", "两组 P≥0.05 但 Levene 检验 P<0.05", "Welch t 检验"],
+            ["明显偏态 / 等级", "任一组 Shapiro-Wilk P<0.05 且 Q-Q 图明显弯曲，或为等级资料", "Mann-Whitney U 检验（不要求正态与方差齐）"],
+        ],
+        "判定顺序：先看分布形态与正态性，再看方差齐性；参数法需两项前提同时满足，任一项明显违背即走非参数法或 Welch 校正。",
+    ),
+    "multi_independent_quant": (
+        "多组独立定量资料：前提检验与方法判定（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准", "选用方法"],
+        [
+            ["残差正态性", "Shapiro-Wilk（残差）P≥0.05，Q-Q 图近似直线", "满足参数法前提"],
+            ["正态 + 方差齐", "残差 P≥0.05 且 Levene 检验 P≥0.05", "单因素方差分析（ANOVA）+ Tukey 事后比较"],
+            ["正态 + 方差不齐", "残差 P≥0.05 但 Levene P<0.05", "Welch ANOVA + Games-Howell 事后比较"],
+            ["明显偏态 / 等级", "残差 P<0.05 或为等级资料", "Kruskal-Wallis H 检验 + Dunn 校正两两比较"],
+        ],
+        "整体检验 P<0.05 才做事后两两比较；两组时 ANOVA 与 t 检验等价，但两组应优先报告 t / Welch t。",
+    ),
+    "paired_quant": (
+        "配对定量资料：差值前提检验与方法判定（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准", "选用方法"],
+        [
+            ["差值正态性", "对 d=后测−前测 做 Shapiro-Wilk：P≥0.05 且 Q-Q 图近似直线", "配对 t 检验"],
+            ["差值明显偏态", "差值 Shapiro-Wilk P<0.05，或为等级资料", "Wilcoxon 符号秩检验"],
+            ["配对关系核查", "每个配对号含完整的两次测量，无缺失或错配", "必须保持配对，不得拆成独立两组"],
+        ],
+        "配对 t 检验只检验「差值」的正态性，不分别检验前后两个变量；报告平均差及95%CI。",
+    ),
+    "single_quant": (
+        "单组定量资料与参考值比较：前提检验与方法判定",
+        ["前提 / 条件", "判定标准", "选用方法"],
+        [
+            ["近似正态", "Shapiro-Wilk P≥0.05，Q-Q 图近似直线", "单样本 t 检验"],
+            ["明显偏态 / 等级", "Shapiro-Wilk P<0.05 且图形明显偏态", "Wilcoxon 符号秩检验（与参考中位数比较）"],
+            ["参考值来源", "参考值 μ0 有明确、可靠的外部依据", "报告均数差与95%CI，避免只报 P 值"],
+        ],
+        "样本量较大（n>50）时正态性检验易检出轻微偏离，应结合 Q-Q 图与偏度绝对值<1 综合判断。",
+    ),
+    "two_independent_binary": (
+        "两独立样本二分类资料：χ² 与 Fisher 判定表（同一行条件须全部满足）",
+        ["总例数 N 与理论频数 T", "判定标准（N 与 T 条件须同时满足）", "选用方法"],
+        [
+            ["N≥40 且全部 T≥5", "总例数≥40，且 4 格理论频数均≥5", "Pearson 卡方检验（不作连续性校正）"],
+            ["N≥40 且 1≤T<5 的格子≤20%", "总例数≥40，且 T<5 的格子不超过 1 个（2×2 表≤20%）", "连续性校正卡方或 Fisher 确切概率法"],
+            ["N<40 或任一 T<1 或 T<5 的格子>20%", "满足其中任意一条即落入本档", "Fisher 确切概率法（必须用）"],
+            ["效应量", "按研究设计选择：病例对照报 OR；其他设计优先报 RR 与率差", "均附 95%CI"],
+        ],
+        "判定顺序：先算 N 和每一格 T=n行×n列/N，再自上而下匹配第一档并全部满足该行条件；不存在「满足一项即可」的情形。",
+    ),
+    "paired_binary": (
+        "配对二分类资料：McNemar / 二项精确检验与一致性判定",
+        ["前提 / 条件", "判定标准", "选用方法"],
+        [
+            ["b+c≥25", "不一致对子总数 b+c≥25", "渐近 McNemar χ² 检验"],
+            ["b+c<25", "不一致对子总数 b+c<25（小样本）", "二项精确检验（p=0.5）"],
+            ["一致性评价", "检验差异后另报 Kappa 及95%CI（Kappa≥0.75 好，0.40～0.74 中等，<0.40 一般）", "Kappa 一致性系数"],
+        ],
+        "McNemar 检验的是「不一致方向」是否有差异，不能替代一致性评价；不得用普通卡方忽略配对关系。",
+    ),
+    "multi_binary": (
+        "二分类结局多因素：研究设计与模型判定（同一行条件须全部满足）",
+        ["研究设计 / 条件", "判定标准", "模型与效应量"],
+        [
+            ["病例对照研究", "按结局抽样，无法计算发病率", "Logistic 回归 → 调整 OR（95%CI）；匹配设计用条件 Logistic"],
+            ["横断面 / 队列 / 干预性", "可计算发生率或患病率", "Poisson 回归（稳健方差）→ 调整 RR（95%CI）"],
+            ["过度离散", "Poisson 模型 Pearson 离散度>1.5", "改用负二项回归，仍报告 RR"],
+            ["共线性", "VIF<5 且无完全分离", "满足后方可解释调整后效应量；X1、X2、X3、X4 按顺序纳入"],
+        ],
+        "单因素卡方/Fisher 仅用于筛查，不能替代多因素模型；OR 与 RR 均须报告95%CI，并结合设计解释。",
+    ),
+    "survival": (
+        "生存资料：前提检验与方法判定（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准（看什么指标、P 值多少）", "选用方法"],
+        [
+            ["删失独立性", "删失与结局发生风险无关（由研究设计与随访记录判断）", "满足后方可做 Kaplan-Meier / Log-rank"],
+            ["单因素比较", "保留时间到事件数据与删失状态，曲线不交叉", "Kaplan-Meier 曲线 + Log-rank 检验"],
+            ["多因素校正", "需同时校正≥2 个因素，且事件数≥10×自变量个数", "Cox 比例风险回归 → 调整 HR（95%CI）"],
+            ["比例风险假设", "Schoenfeld 残差 / cox.zph 检验 P≥0.05 为满足；P<0.05 为违背", "满足用 Cox；违背用时依协变量或分层 Cox"],
+        ],
+        "单因素不加 Cox 多因素模型；删失不能简单当作未发生事件；HR 是瞬时风险比，不是简单率比。",
+    ),
+    "diagnosis": (
+        "诊断/筛查评价：ROC 与诊断效能判定",
+        ["前提 / 条件", "判定标准", "选用方法 / 指标"],
+        [
+            ["金标准", "金标准可靠且独立于待评价标志物", "可进行 ROC 分析"],
+            ["连续型标志物", "病例组与非病例组 marker 分布有重叠", "ROC 曲线 + AUC（95%CI）"],
+            ["截断值选择", "约登指数（敏感度+特异度−1）最大处", "敏感度、特异度、PPV、NPV 及95%CI"],
+            ["AUC 解释", "AUC 0.5～0.7 较低，0.7～0.9 中等，≥0.9 较高", "结合临床实用性，不能只看 AUC"],
+        ],
+        "多标志物比较用 DeLong 检验；需校正混杂时构建 Logistic-ROC。",
+    ),
+    "correlation": (
+        "两定量变量相关：分布与线性判定（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准", "选用方法"],
+        [
+            ["双变量正态 + 线性", "两变量 Shapiro-Wilk 均 P≥0.05 且散点呈直线趋势", "Pearson 相关系数 r（95%CI）"],
+            ["偏态 / 等级 / 非线性单调", "任变量 P<0.05 或为等级资料，或散点呈单调曲线", "Spearman 秩相关 rs（95%CI）"],
+            ["离群值", "散点图中极端点经核实非录入错误", "保留并做敏感性分析，不得随意删除"],
+        ],
+        "相关不等于因果；报告相关系数、95%CI 与 P 值。",
+    ),
+    "regression_quant": (
+        "定量结局回归 / 协变量调整：模型前提判定（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准（P 值 / 指标）", "处理办法"],
+        [
+            ["残差正态性", "残差 Shapiro-Wilk P≥0.05，Q-Q 图近似直线", "满足参数回归前提"],
+            ["方差齐性", "残差图无明显漏斗形；Levene P≥0.05", "若方差不齐用稳健标准误（HC3）"],
+            ["共线性", "各自变量 VIF<5（宽松标准<10）", "VIF≥5 时考虑删减变量或岭回归"],
+            ["线性与影响点", "散点/残差图无系统性弯曲；最大 Cook 距离<1", "必要时加入交互项或非线性项"],
+        ],
+        "同时纳入 X1、X2、X3 等协变量后，报告调整后回归系数/均数差及95%CI。",
+    ),
+    "repeated": (
+        "重复测量资料：相关结构与模型判定（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准", "选用方法"],
+        [
+            ["空模型 ICC", "先拟合仅含随机截距的空模型，计算 ICC=τ²/(τ²+σ²)", "ICC>0 说明存在个体内相关，不能用独立样本方法"],
+            ["球形性", "Mauchly 检验 P≥0.05 为满足；P<0.05 为不满足", "满足用重复测量 ANOVA；不满足用 Greenhouse-Geisser 校正或混合模型"],
+            ["自变量≥2 个", "同时含时间、组别及多个协变量", "线性混合效应模型或 GEE（二分类/计数用 GEE/GLMM）"],
+            ["缺失机制", "随机缺失（MAR）且时间点完整记录", "混合模型/GEE 可直接处理，不做末次观测结转"],
+        ],
+        "同一 id 在多个时间点的数据不独立；先空模型估 ICC，再拟合完整模型。",
+    ),
+    "survey": (
+        "复杂抽样资料：设计效应与权重判定（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准", "选用方法"],
+        [
+            ["层 / PSU / 权重", "stratum、psu、weight 完整且权重无极端异常", "使用 SURVEY 过程 / svydesign / 加权 GLM"],
+            ["设计效应 DEFF", "DEFF=加权方差/简单随机方差；整群由空模型 ICC 计算 DEFF≈1+(n̄−1)ICC", "DEFF>1 时标准误须按抽样设计估计"],
+            ["群内相关", "整群随机空模型 ICC>0", "GEE 或混合效应模型，不能把个体当独立样本"],
+            ["方差估计", "PSU 数足够（通常≥30）", "Taylor 线性化或重复抽样权重；同时报告加权与未加权结果"],
+        ],
+        "忽略层、群或权重会低估标准误、给出过窄的可信区间。",
+    ),
+    "categorical_multi_group": (
+        "多组分类 / 等级资料：检验方法判定（同一行条件须全部满足）",
+        ["资料类型与条件", "判定标准", "选用方法"],
+        [
+            ["独立多组有序等级", "等级有明确顺序，各组独立", "Kruskal-Wallis H 检验 + Dunn 校正两两比较"],
+            ["独立多组无序分类", "全部单元格期望频数 T≥5", "Pearson 卡方检验"],
+            ["期望频数不足", "任一格 T<5 或 1≤T<5 格子>20%", "Fisher-Freeman-Halton 精确检验或 Monte Carlo 模拟"],
+            ["中位数差异解释", "各组等级分布形状相似", "方可解释为中位数/分布位置差异"],
+        ],
+        "整体检验显著后才做事后两两比较，并用 Holm/Bonferroni 校正 P 值。",
+    ),
+    "prediction": (
+        "预测建模：数据划分与性能判定",
+        ["环节", "判定标准", "处理办法"],
+        [
+            ["训练集 / 验证集", "按 7:3 划分并固定随机种子，二分类按结局分层", "避免信息泄漏，验证集不参与建模"],
+            ["区分度", "二分类看 ROC 的 AUC（95%CI），定量看 R²/RMSE", "AUC≥0.70 有一定区分度，≥0.80 较好"],
+            ["校准度", "校准斜率接近 1、截距接近 0；Hosmer-Lemeshow P≥0.05", "P<0.05 提示校准失配，需校准或重标定"],
+            ["外部验证", "在独立外部人群验证性能稳定", "报告模型公式、适用范围和局限"],
+        ],
+        "不能只看训练集 P 值；需同时报告区分度、校准度与临床适用性。",
+    ),
+    "single_categorical": (
+        "单组分类资料与参考率/参考构成比较：判定标准（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准", "选用方法"],
+        [
+            ["二分类与参考率", "明确参考率 p0，事件数与非事件数均可计", "Wilson 法率95%CI + 二项分布精确检验"],
+            ["拟合优度前提", "各类别期望频数均 T≥5", "Pearson 卡方拟合优度检验"],
+            ["期望频数不足", "任一期望频数 T<5 或总例数<40", "精确检验或 Monte Carlo 模拟"],
+            ["结果报告", "同时报告观察构成、参考构成、χ²、自由度与 P 值", "附主要类别构成比 95%CI"],
+        ],
+        "参考率/参考构成须有明确、可靠的外部来源；小样本分类资料优先使用精确检验。",
+    ),
+    "ordinal_model": (
+        "有序多分类结局：比例优势假设与方法判定（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准（P 值 / 指标）", "处理办法"],
+        [
+            ["结局等级", "类别有明确顺序且各类别例数足够（无稀疏类别）", "有序 Logistic 回归（比例优势模型）"],
+            ["比例优势假设", "Brant 检验 P≥0.05 为满足；P<0.05 为违背", "满足用有序 Logistic；违背用多项 Logistic 或部分比例优势模型"],
+            ["共线性", "VIF<5，无完全分离", "报告累积 OR 及95%CI"],
+            ["组间分布比较", "各组等级分布形状相似时方可解释为中位数/位置差异", "否则用 Kruskal-Wallis H 检验"],
+        ],
+        "有序 Logistic 报告累积 OR；比例优势不成立时不应强行解释单一累积 OR。",
+    ),
+    "paired_categorical": (
+        "配对分类 / 配对病例对照：方法判定（同一行条件须全部满足）",
+        ["前提 / 条件", "判定标准", "选用方法"],
+        [
+            ["配对关系", "每个对子含成对的两次分类结果，配对号唯一", "必须利用配对信息，不得拆成独立两组"],
+            ["二分类单因素", "2×2 配对表，不一致对子 b+c≥25 / <25", "McNemar χ² / 二项精确检验"],
+            ["无序多分类", "R×R 对称配对表", "Bowker 对称性检验（两分类时等价于 McNemar）"],
+            ["多因素 / 一致性", "需校正≥2 个因素；或需评价两次判定一致性", "条件 Logistic（以 pair 分层）；Kappa 及95%CI"],
+        ],
+        "配对病例对照只能报告 OR，不能计算发病率或 RR；Kappa≥0.75 一致性好，0.40～0.74 中等，<0.40 一般。",
+    ),
+    "description": (
+        "描述性统计：分布判定与指标选择",
+        ["前提 / 条件", "判定标准", "选用指标"],
+        [
+            ["定量近似正态", "Shapiro-Wilk P≥0.05 且 Q-Q 图近似直线", "均数±标准差、均数95%CI"],
+            ["定量明显偏态", "Shapiro-Wilk P<0.05 且直方图明显偏斜", "中位数（P25，P75）、IQR"],
+            ["分类资料", "各类别互斥且无缺失", "频数、百分比、Wilson 法95%CI"],
+            ["缺失与异常值", "先核查后再描述，报告有效样本量", "不随意删除异常值"],
+        ],
+        "描述统计是后续推断的基础，应先报告样本量、缺失与分布特征。",
+    ),
+    "incompatible": (
+        "设计 / 结局适用性边界判定",
+        ["情形", "判定标准", "处理办法"],
+        [
+            ["横断面 / 病例对照 + 生存时间", "无前瞻随访时间与事件状态", "不能做 Kaplan-Meier / Cox，改用二分类结局 Logistic 报告 OR"],
+            ["生存分析前提", "必须具备 time（随访时间）与 event（1=事件/0=删失）", "需生存分析时改选队列研究或干预性研究并补充随访"],
+            ["定量结局", "不同研究设计的定量分析方法相同", "按 t / ANOVA / 线性回归等常规路径分析"],
+            ["分类结局多因素", "病例对照只能 OR；其他设计优先 RR", "按设计选择 Logistic 或 Poisson/负二项回归"],
+        ],
+        "分析方法的决定因素是资料类型与研究设计边界，不得强行套用不适配的模型。",
+    ),
+}
+
+
+def _criteria_for_plan(plan):
+    """为当前方案挑选 1～2 张判定表，并挂到“分析思路”中对应步骤之后。"""
+    title = plan.get("title", "")
+    example = plan.get("example", {})
+    outcome = example.get("_outcome_type", "")
+    steps = plan.get("steps", [])
+    titles = [s[0] for s in steps]
+
+    def step_idx(keywords, default=None):
+        for i, t in enumerate(titles, start=1):
+            if any(k in t for k in keywords):
+                return i
+        return default or max(1, len(titles))
+
+    key = None
+    if "不适配" in title:
+        key = "incompatible"
+    elif "重复测量" in title:
+        key = "repeated"
+    elif "抽样" in title:
+        key = "survey"
+    elif "生存" in title or outcome == "生存时间":
+        key = "survival"
+    elif "诊断/筛查" in title:
+        key = "diagnosis"
+    elif "预测建模" in title:
+        key = "prediction"
+    elif "配对" in title:
+        key = "paired_quant" if "定量" in title else ("paired_binary" if "二分类" in title else "paired_categorical")
+    elif "单组" in title:
+        key = "single_quant" if "定量" in title else "single_categorical"
+    elif "有序多分类结局" in title:
+        key = "ordinal_model"
+    elif "协变量调整" in title:
+        key = "regression_quant"
+    elif "相关分析" in title:
+        key = "correlation"
+    elif "多因素" in title or "二分类结局多因素" in title:
+        key = "multi_binary" if "二分类" in title else ("regression_quant" if "定量" in title else "categorical_multi_group")
+    elif "独立两组二分类" in title:
+        key = "two_independent_binary"
+    elif "独立两组或多组定量" in title or "多组独立定量" in title:
+        key = "multi_independent_quant"
+    elif "两组独立定量" in title:
+        key = "two_independent_quant"
+    elif "独立多组有序" in title or "无序分类资料" in title:
+        key = "categorical_multi_group"
+    elif "描述性统计" in title:
+        key = "description"
+
+    if key not in _CRITERIA_BANK:
+        return []
+    caption, headers, rows, note = _CRITERIA_BANK[key]
+    attach = step_idx(["选择检验", "选择方法", "选择检验方法", "多因素模型设定", "模型设定",
+                       "生存曲线", "球形性", "设计效应", "理论频数", "区间估计", "适用性"])
+    return [(attach, caption, headers, rows, note)]
+
+
+def _render_criteria_table(caption, headers, rows, note):
+    head = "".join(f"<th>{html.escape(h)}</th>" for h in headers)
+    body = "".join("<tr>" + "".join(f"<td>{html.escape(str(c))}</td>" for c in row) + "</tr>" for row in rows)
+    return (
+        f'<div class="plan-criteria">'
+        f'<div class="plan-criteria-scroll"><table class="plan-criteria-table">'
+        f'<thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div>'
+        f'<div class="plan-criteria-note">{html.escape(note)}</div>'
+        f'</div>'
+    )
+
+
+# ============================
+# 结果解释中的模拟统计图形（纯内联 SVG，无外部依赖）
+# ============================
+_SVG_COLORS = ["#2563eb", "#e07a3f", "#16a34a", "#7c5ac7", "#c25570", "#0891b2"]
+
+
+def _svg_frame(title, body, legend="", note=""):
+    legend_html = "".join(
+        f'<g transform="translate({18 + i * 130}, 44)">'
+        f'<rect x="0" y="-9" width="12" height="12" rx="3" fill="{_SVG_COLORS[i % len(_SVG_COLORS)]}"/>'
+        f'<text x="18" y="1" font-size="12" fill="#475569">{html.escape(lbl)}</text></g>'
+        for i, lbl in enumerate(legend.split("|")) if lbl
+    )
+    note_html = f'<text x="24" y="322" font-size="11.5" fill="#64748b">{html.escape(note)}</text>' if note else ""
+    return (
+        '<div class="plan-figure">'
+        '<div class="plan-figure-title">📈 模拟统计图形（与示例数据对应，实际分析请以真实数据绘图为准）</div>'
+        '<div class="plan-figure-scroll">'
+        '<svg viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" role="img" '
+        'style="width:100%;max-width:820px;height:auto;display:block">'
+        '<rect x="0" y="0" width="820" height="340" rx="12" fill="#ffffff"/>'
+        f'<text x="24" y="26" font-size="15" font-weight="700" fill="#1e3a5f">{html.escape(title)}</text>'
+        f'{legend_html}{body}{note_html}'
+        '</svg></div></div>'
+    )
+
+
+def _svg_axes(x0=64, y0=280, x1=770, y1=70, xlabel="", ylabel=""):
+    return (
+        f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y0}" stroke="#94a3b8" stroke-width="1.5"/>'
+        f'<line x1="{x0}" y1="{y0}" x2="{x0}" y2="{y1}" stroke="#94a3b8" stroke-width="1.5"/>'
+        + "".join(
+            f'<line x1="{x0}" y1="{y1 + i * (y0 - y1) / 4:.1f}" x2="{x1}" y2="{y1 + i * (y0 - y1) / 4:.1f}" '
+            f'stroke="#eef2f7" stroke-width="1"/>'
+            for i in range(5)
+        )
+        + (f'<text x="{(x0 + x1) / 2:.0f}" y="308" text-anchor="middle" font-size="12" fill="#475569">{html.escape(xlabel)}</text>' if xlabel else "")
+        + (f'<text x="18" y="{(y0 + y1) / 2:.0f}" text-anchor="middle" font-size="12" fill="#475569" '
+           f'transform="rotate(-90 18 {(y0 + y1) / 2:.0f})">{html.escape(ylabel)}</text>' if ylabel else "")
+    )
+
+
+def _svg_km():
+    """Kaplan-Meier 生存曲线（阶跃函数 + 删失标记 + 中位生存参考线）。"""
+    x0, y0, x1, y1 = 64, 280, 770, 70
+    def px(m): return x0 + m / 60.0 * (x1 - x0)
+    def py(s): return y0 - s * (y0 - y1)
+    body = [_svg_axes(x0=x0, y0=y0, x1=x1, y1=y1, xlabel="随访时间（月）", ylabel="生存率")]
+    for s in [0, .25, .5, .75, 1.0]:
+        body.append(f'<text x="{x0 - 8}" y="{py(s) + 4:.1f}" text-anchor="end" font-size="11" fill="#64748b">{int(s * 100)}%</text>')
+    for m in [0, 12, 24, 36, 48, 60]:
+        body.append(f'<text x="{px(m):.1f}" y="{y0 + 18}" text-anchor="middle" font-size="11" fill="#64748b">{m}</text>')
+    body.append(f'<line x1="{x0}" y1="{py(.5):.1f}" x2="{x1}" y2="{py(.5):.1f}" stroke="#cbd5e1" stroke-dasharray="5,4"/>')
+    body.append(f'<text x="{x1 - 6}" y="{py(.5) - 6:.1f}" text-anchor="end" font-size="11" fill="#94a3b8">50% 生存率</text>')
+    curves = [
+        ([(0, 1.0), (6, 1.0), (6, .96), (12, .94), (12, .825), (18, .80), (24, .74), (24, .72),
+          (28, .68), (28, .50), (36, .44), (42, .40), (48, .34), (54, .30), (60, .26)], _SVG_COLORS[0], "A 组", 28),
+        ([(0, 1.0), (8, 1.0), (8, .97), (12, .95), (12, .883), (20, .85), (28, .78), (35, .70),
+          (35, .50), (42, .45), (50, .39), (60, .34)], _SVG_COLORS[1], "B 组", 35),
+    ]
+    for pts, color, name, median in curves:
+        d = f"M {px(pts[0][0]):.1f} {py(pts[0][1]):.1f}"
+        for i in range(1, len(pts)):
+            d += f" L {px(pts[i][0]):.1f} {py(pts[i - 1][1]):.1f} L {px(pts[i][0]):.1f} {py(pts[i][1]):.1f}"
+        body.append(f'<path d="{d}" fill="none" stroke="{color}" stroke-width="2.6"/>')
+        body.append(f'<line x1="{px(median):.1f}" y1="{py(.5):.1f}" x2="{px(median):.1f}" y2="{y0}" stroke="{color}" stroke-dasharray="3,3" stroke-width="1.2"/>')
+        body.append(f'<circle cx="{px(median):.1f}" cy="{py(.5):.1f}" r="4.5" fill="{color}"/>')
+        body.append(f'<text x="{px(median):.1f}" y="{py(.5) - 8:.1f}" text-anchor="middle" font-size="11" fill="{color}">{name}中位 {median}月</text>')
+        # 删失标记
+        for cm, cs in [(10, .96), (22, .80), (40, .44), (52, .30)]:
+            body.append(f'<line x1="{px(cm) - 4:.1f}" y1="{py(cs):.1f}" x2="{px(cm) + 4:.1f}" y2="{py(cs):.1f}" stroke="{color}" stroke-width="1.6"/>')
+    return _svg_frame("Kaplan-Meier 生存曲线（分组比较）", "".join(body),
+                      legend="A 组|B 组|+ 删失", note="Log-rank χ²=5.62，P=0.018；A/B 组中位生存 28/35 月，12 月生存率 82.5%/88.3%。")
+
+
+def _svg_roc():
+    x0, y0, x1, y1 = 64, 280, 360, 70
+    body = [_svg_axes(x0=x0, y0=y0, x1=x1, y1=y1, xlabel="1 − 特异度", ylabel="敏感度")]
+    body.append(f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y1}" stroke="#cbd5e1" stroke-dasharray="6,5" stroke-width="1.5"/>')
+    body.append(f'<text x="{x0 + 190}" y="{y0 - 120}" font-size="11" fill="#94a3b8">参考线 AUC=0.50</text>')
+    pts = [(0, 0), (.05, .30), (.10, .48), (.16, .62), (.22, .72), (.30, .80), (.40, .86),
+           (.55, .91), (.70, .95), (.85, .98), (1, 1)]
+    d = "M " + " L ".join(f"{x0 + px * (x1 - x0):.1f} {y0 - py * (y0 - y1):.1f}" for px, py in pts)
+    body.append(f'<path d="{d}" fill="none" stroke="{_SVG_COLORS[0]}" stroke-width="3"/>')
+    cx, cy = x0 + .206 * (x1 - x0), y0 - .817 * (y0 - y1)
+    body.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="5" fill="{_SVG_COLORS[1]}"/>')
+    body.append(f'<text x="{cx + 12:.1f}" y="{cy - 8:.1f}" font-size="11" fill="#b45309">截断值 13.2</text>')
+    # 右侧指标卡
+    cards = [("AUC", "0.86（95%CI 0.81～0.90）"), ("敏感度", "81.7%（95%CI 74.2%～87.6%）"),
+             ("特异度", "79.4%（95%CI 72.9%～84.9%）"), ("约登指数", "0.611")]
+    for i, (k, v) in enumerate(cards):
+        yy = 92 + i * 46
+        body.append(f'<rect x="410" y="{yy}" width="375" height="38" rx="8" fill="#f8fafc" stroke="#e2e8f0"/>')
+        body.append(f'<text x="426" y="{yy + 24}" font-size="12" font-weight="700" fill="#2563eb">{html.escape(k)}</text>')
+        body.append(f'<text x="500" y="{yy + 24}" font-size="12" fill="#334155">{html.escape(v)}</text>')
+    return _svg_frame("ROC 曲线与诊断效能", "".join(body), legend="marker ROC", note="金标准：disease；以约登指数最大处确定最佳截断值。")
+
+
+def _svg_boxplot():
+    x0, y0, x1, y1 = 64, 280, 770, 70
+    body = [_svg_axes(x0=x0, y0=y0, x1=x1, y1=y1, xlabel="分组（X1）", ylabel="Y（收缩压 mmHg）")]
+    for v in [100, 120, 140, 160, 180]:
+        yy = y0 - (v - 90) / 100.0 * (y0 - y1)
+        body.append(f'<text x="{x0 - 8}" y="{yy + 4:.1f}" text-anchor="end" font-size="11" fill="#64748b">{v}</text>')
+    groups = [("A 组", 135.2, 13.6, 98, 182, 130, 143, _SVG_COLORS[0], 225),
+              ("B 组", 128.7, 12.8, 96, 172, 124, 136, _SVG_COLORS[1], 555)]
+    for name, mean, sd, lo, hi, q1, q3, color, cx in groups:
+        def yy(v): return y0 - (v - 90) / 100.0 * (y0 - y1)
+        body.append(f'<line x1="{cx}" y1="{yy(hi):.1f}" x2="{cx}" y2="{yy(lo):.1f}" stroke="{color}" stroke-width="2"/>')
+        body.append(f'<line x1="{cx - 30}" y1="{yy(hi):.1f}" x2="{cx + 30}" y2="{yy(hi):.1f}" stroke="{color}" stroke-width="2"/>')
+        body.append(f'<line x1="{cx - 30}" y1="{yy(lo):.1f}" x2="{cx + 30}" y2="{yy(lo):.1f}" stroke="{color}" stroke-width="2"/>')
+        body.append(f'<rect x="{cx - 48}" y="{yy(q3):.1f}" width="96" height="{yy(q1) - yy(q3):.1f}" rx="5" fill="{color}" fill-opacity=".18" stroke="{color}" stroke-width="2"/>')
+        body.append(f'<line x1="{cx - 48}" y1="{yy(mean):.1f}" x2="{cx + 48}" y2="{yy(mean):.1f}" stroke="{color}" stroke-width="2.5"/>')
+        body.append(f'<circle cx="{cx}" cy="{yy(mean):.1f}" r="4" fill="{color}"/>')
+        body.append(f'<text x="{cx}" y="{y0 + 18}" text-anchor="middle" font-size="12" fill="#334155">{name}</text>')
+        body.append(f'<text x="{cx}" y="{yy(hi) - 8:.1f}" text-anchor="middle" font-size="11" fill="{color}">{mean:.1f}±{sd:.1f}</text>')
+    return _svg_frame("两组 Y 分布箱线图（含均数）", "".join(body), legend="A 组|B 组",
+                      note="均数差 6.5 mmHg（95%CI 3.0～10.0），t=3.58，P=0.0004；Shapiro-Wilk P≥0.05，Levene P=0.245。")
+
+
+def _svg_histogram():
+    x0, y0, x1, y1 = 64, 280, 770, 70
+    body = [_svg_axes(x0=x0, y0=y0, x1=x1, y1=y1, xlabel="Y（收缩压 mmHg）", ylabel="频数")]
+    heights = [10, 24, 46, 78, 110, 142, 168, 190, 205, 192, 176, 150, 118, 86, 58, 32, 16, 8]
+    bw = (x1 - x0) / len(heights)
+    for i, h in enumerate(heights):
+        xx = x0 + i * bw
+        hh = h / 220.0 * (y0 - y1)
+        body.append(f'<rect x="{xx + 2:.1f}" y="{y0 - hh:.1f}" width="{bw - 4:.1f}" height="{hh:.1f}" rx="3" fill="{_SVG_COLORS[0]}" fill-opacity=".75"/>')
+    # 正态曲线
+    pts = []
+    for i in range(60):
+        t = i / 59.0
+        x = x0 + t * (x1 - x0)
+        z = (t - .5) * 5.2
+        y = y0 - 205 * __import__("math").exp(-.5 * z * z) / 220.0 * (y0 - y1)
+        pts.append(f"{x:.1f},{y:.1f}")
+    body.append(f'<polyline points="{" ".join(pts)}" fill="none" stroke="{_SVG_COLORS[1]}" stroke-width="2.5"/>')
+    body.append(f'<text x="{x0 + 350}" y="{y1 + 16}" font-size="12" fill="{_SVG_COLORS[1]}">正态拟合曲线</text>')
+    return _svg_frame("Y 分布直方图与正态拟合", "".join(body), legend="频数|正态曲线",
+                      note="n=300；均数 128.6±13.8 mmHg（95%CI 127.0～130.2）；Shapiro-Wilk P=0.418，近似正态。")
+
+
+def _svg_rate_bars():
+    x0, y0, x1, y1 = 64, 280, 770, 70
+    body = [_svg_axes(x0=x0, y0=y0, x1=x1, y1=y1, xlabel="分组（X1）", ylabel="事件发生率（%）")]
+    for v in [0, 10, 20, 30, 40, 50]:
+        yy = y0 - v / 50.0 * (y0 - y1)
+        body.append(f'<text x="{x0 - 8}" y="{yy + 4:.1f}" text-anchor="end" font-size="11" fill="#64748b">{v}%</text>')
+    bars = [("A 组", 30.0, 22.0, 38.0, _SVG_COLORS[0], 225), ("B 组", 20.3, 13.3, 27.3, _SVG_COLORS[1], 555)]
+    for name, val, lo, hi, color, cx in bars:
+        def yy(v): return y0 - v / 50.0 * (y0 - y1)
+        bh = y0 - yy(val)
+        body.append(f'<rect x="{cx - 62}" y="{yy(val):.1f}" width="124" height="{bh:.1f}" rx="6" fill="{color}" fill-opacity=".82"/>')
+        body.append(f'<line x1="{cx}" y1="{yy(hi):.1f}" x2="{cx}" y2="{yy(lo):.1f}" stroke="#334155" stroke-width="2"/>')
+        body.append(f'<line x1="{cx - 14}" y1="{yy(hi):.1f}" x2="{cx + 14}" y2="{yy(hi):.1f}" stroke="#334155" stroke-width="2"/>')
+        body.append(f'<line x1="{cx - 14}" y1="{yy(lo):.1f}" x2="{cx + 14}" y2="{yy(lo):.1f}" stroke="#334155" stroke-width="2"/>')
+        body.append(f'<text x="{cx}" y="{yy(hi) - 10:.1f}" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a5f">{val:.1f}% (95%CI {lo:.1f}%～{hi:.1f}%)</text>')
+        body.append(f'<text x="{cx}" y="{y0 + 18}" text-anchor="middle" font-size="12" fill="#334155">{name}</text>')
+    return _svg_frame("分组事件率及 95%CI（Wilson 法）", "".join(body), legend="A 组|B 组|95%CI",
+                      note="率差 9.7%（95%CI -0.7%～20.1%）；最小期望频数 22.8，Pearson χ²=3.02，P=0.082。")
+
+
+def _svg_scatter():
+    x0, y0, x1, y1 = 64, 280, 770, 70
+    body = [_svg_axes(x0=x0, y0=y0, x1=x1, y1=y1, xlabel="X1（BMI, kg/m²）", ylabel="Y（收缩压, mmHg）")]
+    import random
+    rng = random.Random(42)
+    for _ in range(70):
+        bmi = rng.uniform(18, 34)
+        sbp = 92 + 1.8 * bmi + rng.gauss(0, 9)
+        cx = x0 + (bmi - 17) / 18.0 * (x1 - x0)
+        cy = y0 - (sbp - 90) / 80.0 * (y0 - y1)
+        body.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="3.6" fill="{_SVG_COLORS[0]}" fill-opacity=".55"/>')
+    sx = lambda b: x0 + (b - 17) / 18.0 * (x1 - x0)
+    sy = lambda s: y0 - (s - 90) / 80.0 * (y0 - y1)
+    body.append(f'<line x1="{sx(18):.1f}" y1="{sy(92 + 1.8 * 18):.1f}" x2="{sx(34):.1f}" y2="{sy(92 + 1.8 * 34):.1f}" stroke="{_SVG_COLORS[1]}" stroke-width="3"/>')
+    return _svg_frame("Y 与 X1 散点图及线性趋势线", "".join(body), legend="观测点|趋势线",
+                      note="Pearson r=0.42（95%CI 0.31～0.52），P<0.001；双变量 Shapiro-Wilk P≥0.05，满足 Pearson 相关条件。")
+
+
+def _svg_trend():
+    x0, y0, x1, y1 = 64, 280, 770, 70
+    body = [_svg_axes(x0=x0, y0=y0, x1=x1, y1=y1, xlabel="测量时间（周）", ylabel="Y 均数")]
+    for v in [110, 120, 130, 140]:
+        yy = y0 - (v - 105) / 40.0 * (y0 - y1)
+        body.append(f'<text x="{x0 - 8}" y="{yy + 4:.1f}" text-anchor="end" font-size="11" fill="#64748b">{v}</text>')
+    times = [0, 12, 24]
+    series = [("A 组", [130.2, 124.1, 121.5], _SVG_COLORS[0]), ("B 组", [129.8, 121.6, 114.2], _SVG_COLORS[1])]
+    for name, vals, color in series:
+        pts = " ".join(f"{x0 + 60 + t * 24:.1f},{y0 - (v - 105) / 40.0 * (y0 - y1):.1f}" for t, v in zip(times, vals))
+        body.append(f'<polyline points="{pts}" fill="none" stroke="{color}" stroke-width="3"/>')
+        for t, v in zip(times, vals):
+            cx, cy = x0 + 60 + t * 24, y0 - (v - 105) / 40.0 * (y0 - y1)
+            body.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="4.5" fill="{color}"/>')
+    for t in times:
+        body.append(f'<text x="{x0 + 60 + t * 24:.1f}" y="{y0 + 18}" text-anchor="middle" font-size="12" fill="#334155">{t} 周</text>')
+    return _svg_frame("重复测量 Y 的时间趋势（组别×时间）", "".join(body), legend="A 组|B 组",
+                      note="空模型 ICC=0.434；时间×组别 P=0.018，B 组下降更快；采用混合效应模型处理个体内相关。")
+
+
+def _svg_forest():
+    """回归/多因素效应量森林图。"""
+    rows = [
+        ("X1", 2.06, 1.42, 2.99, "P<0.001"),
+        ("X2", 1.45, 1.02, 2.06, "P=0.038"),
+        ("X3", 1.12, 0.84, 1.49, "P=0.442"),
+    ]
+    body = [f'<text x="{x0}" y="66" font-size="11.5" fill="#64748b">效应量（OR / RR）及 95%CI</text>' for x0 in [300]]
+    body.append('<line x1="330" y1="76" x2="330" y2="268" stroke="#94a3b8" stroke-dasharray="5,4" stroke-width="1.5"/>')
+    body.append('<text x="330" y="285" text-anchor="middle" font-size="11" fill="#64748b">1.0（无效线）</text>')
+    def xx(v): return 120 + (v - .5) / 3.0 * 620
+    for i, (name, est, lo, hi, pv) in enumerate(rows):
+        yy = 104 + i * 56
+        body.append(f'<text x="42" y="{yy + 4}" font-size="13" font-weight="700" fill="#1e3a5f">{name}</text>')
+        body.append(f'<line x1="{xx(lo):.1f}" y1="{yy}" x2="{xx(hi):.1f}" y2="{yy}" stroke="{_SVG_COLORS[0]}" stroke-width="3"/>')
+        body.append(f'<line x1="{xx(lo):.1f}" y1="{yy - 6}" x2="{xx(lo):.1f}" y2="{yy + 6}" stroke="{_SVG_COLORS[0]}" stroke-width="2"/>')
+        body.append(f'<line x1="{xx(hi):.1f}" y1="{yy - 6}" x2="{xx(hi):.1f}" y2="{yy + 6}" stroke="{_SVG_COLORS[0]}" stroke-width="2"/>')
+        body.append(f'<circle cx="{xx(est):.1f}" cy="{yy}" r="6" fill="{_SVG_COLORS[1]}"/>')
+        body.append(f'<text x="760" y="{yy + 4}" text-anchor="end" font-size="11.5" fill="#475569">{est:.2f} ({lo:.2f}～{hi:.2f}) {pv}</text>')
+    return _svg_frame("多因素模型效应量森林图（模拟）", "".join(body), legend="点估计|95%CI",
+                      note="图中数值为与示例对应的模拟结果；实际分析请按模型输出替换，并核对共线性与模型前提。")
+
+
+def _plan_stat_figure(plan):
+    """按方案类型选择最合适的模拟统计图形。"""
+    title = plan.get("title", "")
+    outcome = plan.get("example", {}).get("_outcome_type", "")
+    if "不适配" in title:
+        return ""
+    if "生存" in title or outcome == "生存时间":
+        return _svg_km()
+    if "诊断/筛查" in title:
+        return _svg_roc()
+    if "重复测量" in title:
+        if outcome == "定量" or "定量" in title:
+            return _svg_trend()
+        return _svg_forest()
+    if "描述性统计" in title:
+        return _svg_histogram() if (outcome in {"", "定量"}) else _svg_rate_bars()
+    if "相关分析" in title:
+        return _svg_scatter()
+    if "预测建模" in title or "多因素" in title or "协变量调整" in title:
+        return _svg_forest()
+    if "二分类" in title or "二分类" == outcome:
+        return _svg_rate_bars()
+    if "定量" in title or outcome == "定量":
+        return _svg_boxplot()
+    if "单因素" in title:
+        return _svg_forest()
+    return _svg_rate_bars()
+
+
 def _plan_section_heading(number, title, subtitle="", tone="blue"):
     subtitle_html = f'<div class="plan-section-subtitle">{html.escape(subtitle)}</div>' if subtitle else ""
     st.markdown(
@@ -5036,8 +5803,8 @@ def render_analysis_plan(plan):
             <div class="plan-hero-title">{html.escape(plan['title'])}</div>
             <div class="plan-hero-meta">
                 <span>📋 示例数据</span><i></i><span>🧭 分析思路</span><i></i>
-                <span>✅ 方法规则</span><i></i><span>💻 SAS / R / Python</span><i></i>
-                <span>📑 案例报告</span>
+                <span>💻 SAS / R / Python</span><i></i>
+                <span>📈 结果解释与统计图</span><i></i><span>📑 案例报告</span>
             </div>
         </div>
         """,
@@ -5073,30 +5840,24 @@ def render_analysis_plan(plan):
         unsafe_allow_html=True,
     )
 
-    _plan_section_heading(2, "分析思路", "按分析顺序逐层推进，避免遗漏关键环节", "teal")
-    st.markdown('<div class="plan-card plan-steps">', unsafe_allow_html=True)
+    _plan_section_heading(2, "分析思路", "按分析顺序逐层推进，判定标准与前提检验 P 值直接列在步骤中", "teal")
+    criteria = {idx: _render_criteria_table(caption, headers, rows, note)
+                for idx, caption, headers, rows, note in _criteria_for_plan(plan)}
+    steps_html = ['<div class="plan-card plan-steps">']
     for i, (step_title, step_detail) in enumerate(plan["steps"], start=1):
-        st.markdown(
-            f"""
-            <div class="plan-step">
-                <div class="plan-step-index">{i}</div>
-                <div class="plan-step-content">
-                    <div class="plan-step-title">{html.escape(step_title)}</div>
-                    <div class="plan-step-detail">{html.escape(step_detail)}</div>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
+        steps_html.append(
+            f'<div class="plan-step">'
+            f'<div class="plan-step-index">{i}</div>'
+            f'<div class="plan-step-content">'
+            f'<div class="plan-step-title">{html.escape(step_title)}</div>'
+            f'<div class="plan-step-detail">{html.escape(step_detail)}</div>'
+            f'{criteria.get(i, "")}'
+            f'</div></div>'
         )
-    st.markdown("</div>", unsafe_allow_html=True)
+    steps_html.append("</div>")
+    st.markdown("".join(steps_html), unsafe_allow_html=True)
 
-    _plan_section_heading(3, "方法选择规则", "结合数据特征与前提假设确定最终方法", "violet")
-    st.markdown('<div class="plan-card plan-rules">', unsafe_allow_html=True)
-    for rule in plan["decision"]:
-        st.markdown(f'<div class="plan-rule"><span class="plan-rule-dot"></span><span>{html.escape(rule)}</span></div>', unsafe_allow_html=True)
-    st.markdown("</div>", unsafe_allow_html=True)
-
-    _plan_section_heading(4, "程序代码", "代码按“描述 → 前提检查 → 方法选择 → 结果报告”组织，变量名可按实际数据替换", "amber")
+    _plan_section_heading(3, "程序代码", "代码按“描述 → 前提检查 → 方法选择 → 结果报告”组织，变量名按 Y、X1、X2 顺序", "amber")
     st.markdown('<div class="plan-code-shell">', unsafe_allow_html=True)
     tab_sas, tab_r, tab_py = st.tabs(["SAS", "R", "Python"])
     with tab_sas:
@@ -5107,30 +5868,29 @@ def render_analysis_plan(plan):
         st.code(plan["codes"]["Python"], language="python")
     st.markdown("</div>", unsafe_allow_html=True)
 
-    _plan_section_heading(5, "结果解释与报告建议", "统计结论需同时考虑专业意义与不确定性", "rose")
+    _plan_section_heading(4, "结果解释与报告建议", "按分析步骤简洁呈现示例结果，并附对应统计图形", "rose")
     st.markdown(
         f'<div class="plan-card plan-report"><div class="plan-report-label">总体报告建议</div><div class="plan-report-text">{html.escape(plan["report"])}</div></div>',
         unsafe_allow_html=True,
     )
-    st.markdown('<div class="plan-result-note">以下为与参考示例对应的模拟演示数据，用于说明各步骤应如何呈现；实际研究请以真实数据运行结果为准。</div>', unsafe_allow_html=True)
-    st.markdown('<div class="plan-card plan-step-results">', unsafe_allow_html=True)
+    figure_html = _plan_stat_figure(plan)
+    if figure_html:
+        st.markdown(figure_html, unsafe_allow_html=True)
+    st.markdown('<div class="plan-result-note">以下为与参考示例对应的模拟演示结果，按分析思路逐步呈现；实际研究请以真实数据运行结果为准。</div>', unsafe_allow_html=True)
+    result_html = ['<div class="plan-card plan-step-results">']
     for i, ((step_title, _), (demo, result)) in enumerate(zip(plan["steps"], plan["step_results"]), start=1):
-        st.markdown(
-            f"""
-            <div class="plan-result-item">
-                <div class="plan-result-step"><span>{i}</span>{html.escape(step_title)}</div>
-                <div class="plan-result-columns">
-                    <div><div class="plan-result-label">具体实例</div><div class="plan-result-text">{html.escape(demo)}</div></div>
-                    <div><div class="plan-result-label">结果数据</div><div class="plan-result-text">{html.escape(result)}</div></div>
-                </div>
-            </div>
-            """,
-            unsafe_allow_html=True,
+        text = result if result else demo
+        result_html.append(
+            f'<div class="plan-result-item">'
+            f'<div class="plan-result-step"><span>{i}</span>{html.escape(step_title)}</div>'
+            f'<div class="plan-result-text">{html.escape(text)}</div>'
+            f'</div>'
         )
-    st.markdown("</div>", unsafe_allow_html=True)
+    result_html.append("</div>")
+    st.markdown("".join(result_html), unsafe_allow_html=True)
 
     # 连贯综合案例：把分组描述、前提检查、方法选择依据与结果串成一段完整报告。
-    _plan_section_heading(6, "完整案例报告", "把各步骤串成一段连贯的模拟报告，可直接照此撰写", "green")
+    _plan_section_heading(5, "完整案例报告", "把各步骤串成一段连贯的模拟报告，可直接照此撰写", "green")
     case_text = _build_case_report(plan)
     st.markdown(
         f'<div class="plan-card plan-case-report">'
@@ -5168,31 +5928,17 @@ def render_horizontal_selector(answers):
         "study_design": ("#2477df", "#eaf2ff"),
         "sampling": ("#13a8ae", "#e7f8f8"),
     }
-    # 两个层级合并为同一横排；用图例条与卡片角标区分层级。
-    st.markdown(
-        '<div class="wizard-legend">'
-        '<span class="wizard-legend-item legend-method"><i class="wizard-legend-dot"></i>'
-        '<b>第 1 层 · 决定方法</b></span>'
-        '<span class="wizard-legend-item legend-context"><i class="wizard-legend-dot"></i>'
-        '<b>第 2 层 · 修正解释</b></span>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
-    # 展平六个维度，保持“决定方法”四项在前、“修正解释”两项在后。
+    # 六个问题并列为同一横排，不分层级。
     dims = [d for layer in WIZARD_LAYERS.values() for d in layer]
-    layer_of = {d: layer for layer, ds in WIZARD_LAYERS.items() for d in ds}
-    layer_tag = {"method": "第 1 层", "context": "第 2 层"}
     columns = st.columns(len(dims), gap="small")
     for number, (col, dim) in enumerate(zip(columns, dims), start=1):
         options = WIZARD_OPTIONS_UI[dim]
         accent, soft = themes[dim]
         selected = answers.get(dim, UNCERTAIN)
-        tag = layer_tag[layer_of[dim]]
         col.markdown(
             f'<div class="flow-card-header" data-dim="{dim}" style="background:{accent}">'
             f'<span class="flow-card-number">{number}</span>'
-            f'<span class="flow-card-title">{html.escape(DIM_LABEL[dim])}</span>'
-            f'<span class="flow-layer-tag">{tag}</span></div>',
+            f'<span class="flow-card-title">{html.escape(DIM_LABEL[dim])}</span></div>',
             unsafe_allow_html=True,
         )
         for option_index, option in enumerate(options):
@@ -5212,7 +5958,7 @@ def render_horizontal_selector(answers):
 
 def page_wizard():
     st.title("📊 公共卫生数据统计分析方法选择助手 V1.0")
-    st.caption("六个问题横向排列：第 1 层（前四项）确定资料类型与分析方法，第 2 层（后两项）修正效应量解释与标准误。"
+    st.caption("六个问题横向排列，前四项确定资料类型与分析方法，后两项修正效应量解释与标准误。"
                "点击选项即可选择，再次点击可取消；已选选项自动加深为对应主题色。")
     ui_dims = list(WIZARD_OPTIONS_UI.keys())
     answers = st.session_state.wiz_answers
@@ -5220,7 +5966,7 @@ def page_wizard():
     # 选择卡片始终保留，生成方案后仅在下方追加结果，不改变选择区样式。
     render_horizontal_selector(answers)
     selected_count = sum(answers.get(dim, UNCERTAIN) != UNCERTAIN for dim in ui_dims)
-    st.caption(f"已选择 {selected_count} / 6 个问题；第 1 层第 2 项（分析目的）为必选，其余可留空按通用条件处理。")
+    st.caption(f"已选择 {selected_count} / 6 个问题；第 2 项（分析目的）为必选，其余可留空按通用条件处理。")
     c1, c2 = st.columns([1, 2])
     if c1.button("↺ 清空选择", use_container_width=True):
         st.session_state.wiz_answers = {k: UNCERTAIN for k in WIZARD_OPTIONS_UI}
